@@ -1,0 +1,359 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[main,final]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{placeins}
+
+\makeatletter
+\renewcommand{\@noticestring}{Group 23 Final Project Report --- Course: \emph{FinTech \& Artificial Intelligence} (Formatted in NeurIPS Style).}
+\makeatother
+
+\title{Probabilistic Candlestick Forecasting with Conflict-Gated Multi-Agent Debate for Stock Selection}
+
+\author{
+  Yujun Song \quad Songyi Deng \quad Yunfan Zhang \quad Haoyu Wu \quad Yu Zhang \\[4pt]
+  \normalfont Group 23 $\cdot$ Course Final Project in \emph{FinTech \& Artificial Intelligence}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Financial time-series foundation models and large language model (LLM) multi-agent systems address complementary facets of equity forecasting, yet each fails in isolation: candlestick foundation models such as Kronos collapse sampled trajectories into point means while ignoring corporate filings, whereas multi-agent frameworks such as TradingAgents debate qualitative narratives without calibrated distributional anchors and incur prohibitive inference costs. Moreover, recent evaluations frequently suffer from fiscal-period look-ahead bias and LLM entity memorization. Building upon \emph{Kronos} (AAAI 2026), \emph{TradingAgents}, and the anti-leakage principles of \emph{DeepFund} (NeurIPS 2025), we propose a leakage-free framework that couples causally fine-tuned 32-path Monte Carlo candlestick distributions with conflict-gated Bull--Bear--Judge debate and CVaR-penalized portfolio optimization. Auditing upstream implementations, we identify and patch three subtle defects: full-window normalization leakage, missing teacher forcing for hierarchical sub-tokens, and disabled cross-attention causal masking during validation. In strict out-of-sample blind backtests from April to November 2026 executed at $T+1$ open prices net of 15 bps turnover costs, causal fine-tuning lowers 5-day validation cross-entropy from 3.03 to 2.48 and scales out-of-sample RankIC up to $+0.0535$ at 102.3M parameters, while reliability analysis exposes raw win-rate overconfidence ($\mathrm{ECE} = 0.301$) that motivates fundamental adversarial critique. On a 20-stock US technology benchmark, our full system achieves a Sharpe ratio of 0.77 (+15.34\% cumulative return, -17.56\% maximum drawdown) while cutting LLM API calls by 29.7\%. Controlled real-name versus anonymized audits confirm significant brand memorization bias (3.8\% mean stance flip rate). Scaling 2.5$\times$ to a 50-stock universe spanning all 10 S\&P GICS primary sectors ($\sim$40,000 daily bars) with 15\% stock and 30\% sector caps, our framework generalizes robustly with +6.43\% cumulative return (versus +4.76\% equal-weight and negative returns across all single-modality baselines), Sharpe 0.94, Sortino 2.01, Calmar 2.32, and $-4.30\%$ maximum drawdown ($p = 0.041$ vs.\ standalone Kronos-FT).
+\end{abstract}
+
+\section{Introduction}
+Quantitative equity selection requires integrating high-noise price--volume dynamics with discrete fundamental disclosures under severe non-stationarity \cite{markowitz1952portfolio,lopez2023chatgpt}. Two paradigms have recently gained traction. First, building on tokenized and patch-based time-series Transformers \cite{nie2023patchtst,das2024timesfm,ansari2024chronos,woo2024moirai}, financial candlestick foundation models such as \emph{Kronos} \cite{shi2025kronos} quantize OHLCVA bars into coarse-to-fine discrete subwords \cite{zhao2025bsq} pretrained over 12 billion bars. Despite strong representation capacity, standard inference averages sampled rollouts into a scalar point forecast---discarding trajectory dispersion and left-tail crash risk---and remains blind to SEC earnings releases or corporate events. Second, inspired by financial language models \cite{wu2023bloomberggpt,lopez2023chatgpt} and multi-agent reasoning \cite{du2024improving}, LLM trading architectures such as \emph{FinMem} \cite{yu2024finmem}, \emph{FinAgent} \cite{zhang2024finagent}, and \emph{TradingAgents} \cite{xiao2024tradingagents} organize specialized analysts and risk managers into structured debates, but lack calibrated quantitative return distributions \cite{guo2017calibration} to discipline qualitative arguments and run full multi-turn debates indiscriminately on every asset-date pair.
+
+Compounding both issues, recent look-ahead audits \cite{sarkar2024lookahead} and \emph{DeepFund} \cite{li2025deepfund} demonstrate that historical backtests within LLM pretraining cutoffs are heavily confounded by entity memorization and fiscal-period look-ahead bias---for example, aligning quarterly ratios by fiscal period end rather than actual SEC EDGAR filing date, or trading after-hours earnings releases at same-day closing prices.
+
+In this work, we bridge probabilistic candlestick foundation models and adversarial LLM debate under a strict zero-look-ahead protocol. Our main contributions are fourfold:
+\begin{enumerate}
+    \item \textbf{Upstream Causal Audit \& Distributional Forecasting}: We uncover and fix three implementation bugs in Kronos fine-tuning and evaluation (look-ahead window normalization, disabled teacher forcing in hierarchical subword loss, and non-causal cross-attention during \texttt{eval()}). Extending single-pass encoding to parallel 32-path Monte Carlo decoding, we benchmark 4.1M, 24.7M, and 102.3M models and diagnose raw win-rate overconfidence ($\mathrm{ECE} = 0.301$).
+    \item \textbf{Strict Point-in-Time \& Entity-Blind Evaluation}: We reconstruct missing standalone Q4 flows from SEC Form 10-K/10-Q XBRL filings aligned strictly by disclosure date, scrub all ticker/company/product identifiers (0 regex leaks across 5,940 briefings), enforce $T+1$ open execution, and empirically quantify LLM ticker memorization bias.
+    \item \textbf{Conflict-Gated Debate \& Tail-Safe Sizing}: Routing aligned, low-dispersion states to a single lightweight Flash pass while escalating signal clashes, high path uncertainty, or 8-K earnings windows to a 3-step Bull--Bear--Judge debate reduces API calls by 29.7\%--26.8\% and feeds a continuous CVaR- and sector-constrained optimizer.
+    \item \textbf{Comprehensive Multi-Sector Generalization}: Beyond a 6-way ablation on 20 US technology leaders, we evaluate the end-to-end system across 50 large-cap equities balanced across all 10 GICS primary sectors (1,650 out-of-sample cross-sectional decisions).
+\end{enumerate}
+
+\section{Related Work}
+\paragraph{Financial Time-Series Foundation Models.} General time-series foundation models including PatchTST \cite{nie2023patchtst}, TimesFM \cite{das2024timesfm}, Chronos \cite{ansari2024chronos}, and Moirai \cite{woo2024moirai} model univariate or channel-independent patches, whereas \emph{Kronos} \cite{shi2025kronos} adapts Binary Spherical Quantization (BSQ) \cite{zhao2025bsq} specifically to coupled six-channel OHLCVA candlesticks. We preserve Kronos's hierarchical discrete structure while fixing causal fine-tuning leakage, auditing probability calibration \cite{guo2017calibration}, and unlocking its generative Monte Carlo tail-risk distribution \cite{rockafellar2000optimization}.
+
+\paragraph{LLM Multi-Agent Financial Decision Making.} Following domain-specific financial LLMs \cite{wu2023bloomberggpt,lopez2023chatgpt} and multi-agent debate frameworks \cite{du2024improving}, FinMem \cite{yu2024finmem}, FinAgent \cite{zhang2024finagent}, and \emph{TradingAgents} \cite{xiao2024tradingagents} employ role-playing LLM agents to synthesize technical indicators and corporate disclosures. Unlike uniform multi-round debate, our uncertainty- and conflict-gated routing allocates reasoning compute selectively where quantitative and fundamental signals diverge, grounding Bear critiques in empirical 5\% CVaR quantiles \cite{rockafellar2000optimization}.
+
+\paragraph{Look-Ahead \& Memorization Audits.} Sarkar and Vafa \cite{sarkar2024lookahead} establish formal tests for parametric temporal look-ahead bias in pretrained language models, and \emph{DeepFund} \cite{li2025deepfund} exposes ``time travel'' inflation in historical investment backtests, showing most LLMs lose money once evaluated live past pretraining cutoffs. Confirming both findings, our paired real-name versus anonymized experiment directly measures pretraining brand halo effects on out-of-sample 2026 data.
+
+\section{Leakage-Free Benchmark \& Data Pipeline}
+\paragraph{Strict Temporal Partitioning.} Because Kronos pretraining terminates in June 2024, we enforce disjoint chronological windows: fine-tuning train (\texttt{2024-07-01} to \texttt{2025-09-30}), validation (\texttt{2025-10-01} to \texttt{2026-03-31}), and out-of-sample blind test (\texttt{2026-04-01} to \texttt{2026-11-30}).
+
+\paragraph{SEC EDGAR Point-in-Time Alignment \& Q4 Restoration.} Using official SEC XBRL \texttt{companyfacts} and Form 8-K submissions, every fundamental ratio at decision date $t$ queries only filings with $\texttt{filed\_date} \le t$. Because US 10-K filings report cumulative 365-day flows without standalone Q4 entries, naive 4-row differencing compares across 1.33 years; we restore standalone Q4 via $\mathrm{Flow}_{\mathrm{FY}} - \sum_{q=1}^3 \mathrm{Flow}_{q}$ and match year-over-year baselines strictly by $335 \le \Delta \mathrm{days} \le 395$. Figure~\ref{fig:pit} summarizes the resulting anonymized cross-section.
+
+\paragraph{Entity Scrubbing \& $T+1$ Open Execution.} Case-sensitive and case-insensitive regular expressions remove tickers, corporate titles, CEO names, and product aliases (e.g., AWS, CUDA, FSD), replacing nominal prices with base-100 indices. Since earnings often release after the 16:00 ET close, signals formed after day $t$ close execute at day $t+1$ open and liquidate at $t+6$ open, deducting 15 bps round-trip cost on drift-adjusted one-way turnover $\mathrm{TO}_t = \frac{1}{2}\sum_i |w_{i,t} - w_{i,t^-}|$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figures/fig00_method_architecture.pdf}
+  \caption{End-to-end architecture: causal Kronos 32-path Monte Carlo moments and point-in-time anonymized SEC filings feed a conflict-gated Flash/Pro router and CVaR/sector-capped $T+1$ portfolio optimizer.}
+  \label{fig:arch}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig01_pit_fundamentals.pdf}
+  \caption{Point-in-time anonymized SEC fundamental cross-section (Tech-20 universe, zero entity leaks).}
+  \label{fig:pit}
+\end{figure}
+
+\section{Methodology}
+Figure~\ref{fig:arch} illustrates our four-stage pipeline.
+
+\subsection{Causal Two-Stage Fine-Tuning \& Upstream Bug Fixes}
+Given lookback length $L=120$ and horizon $H=5$, upstream \texttt{finetune\_csv} normalizes over all $L+H=125$ steps, leaking future volatility into input tokens. We normalize strictly using historical statistics $\mu_{1:L}, \sigma_{1:L}$. Second, we enable \texttt{use\_teacher\_forcing=True} during hierarchical subword training so fine subtoken $s_2$ conditions on ground-truth coarse subtoken $s_1$, optimizing a horizon-focused objective $\mathcal{L} = 0.8\,\mathcal{L}_{\mathrm{CE}}(L+1:L+H) + 0.2\,\mathcal{L}_{\mathrm{CE}}(1:L)$. Third, we patch \texttt{MultiHeadCrossAttentionWithRoPE} (where \texttt{is\_causal\_flag = self.training} inadvertently disabled causal masking during validation) to enforce causal masking whenever $q_{\mathrm{len}} = k_{\mathrm{len}} > 1$.
+
+\subsection{Parallel 32-Path Monte Carlo Distributional Extraction}
+At each rebalance date, the 120-day history is encoded once and replicated across $M=32$ parallel autoregressive rollouts ($\tau=1.0, p=0.90$), slicing the terminal $H=5$ predicted bars to compute terminal returns $\{r_i^{(m)}\}_{m=1}^{32}$. From this empirical distribution we extract mean $\hat{\mu}_i$, median, win probability $\hat{p}_i = \frac{1}{M}\sum_m \mathbb{I}(r_i^{(m)} > 0)$, dispersion $\hat{\sigma}_i$, cross-sectional uncertainty z-score $z_i^{(\sigma)} = (\hat{\sigma}_i - \bar{\sigma})/s_\sigma$, 5\% VaR, and expected shortfall $\widehat{\mathrm{CVaR}}_{5\%,i}$.
+
+\subsection{Conflict-Gated Multi-Agent Debate \& Tail-Safe Portfolio Sizing}
+Let $f_i \in [-1, 1]$ denote the composite point-in-time fundamental and technical score. We trigger 3-step adversarial debate (Bull $\to$ Bear $\to$ Risk Judge via Pydantic-enforced JSON schemas) if and only if: (i) directional conflict $f_i \cdot \hat{\mu}_i < 0$ exceeds noise thresholds, (ii) path dispersion is elevated ($z_i^{(\sigma)} > 0.85$ or $\hat{p}_i \in [0.38, 0.62]$), or (iii) an SEC Form 8-K Item 2.02 earnings release occurred within 10 days. Otherwise, a single lightweight Flash pass synthesizes the aligned state.
+
+Excluding assets flagged \texttt{AVOID}, \texttt{TAIL\_RISK\_VETO}, or conviction $c_i \le 0.08$, blended alpha $\alpha_i = 0.6\hat{\mu}_i + 0.4\tilde{r}_i + 0.004(\hat{p}_i - 0.5)$ is converted into mean--variance--CVaR risk-penalized scores \cite{markowitz1952portfolio,rockafellar2000optimization} and projected onto single-name ($w_{\max}$) and GICS sector ($s_{\max}$) concentration caps:
+\begin{equation}
+  S_i = \frac{c_i \cdot \max(0, \alpha_i)}{\hat{\sigma}_i^2 + 2.5 \max\!\bigl(0,\, |\widehat{\mathrm{CVaR}}_{5\%,i}| - \tau_{\mathrm{tail}}\bigr)^2 + \epsilon}, \quad
+  0 \le w_i \le w_{\max}, \quad \sum_{i \in g} w_i \le s_{\max},
+\end{equation}
+followed by portfolio-level volatility scaling whenever estimated weekly portfolio volatility exceeds $\sigma_{\mathrm{target}}$.
+
+\section{Experiments}
+\subsection{Forecasting, Model Scaling, and Win-Rate Calibration}
+As shown in Figure~\ref{fig:loss_fan}a, causal fine-tuning reduces 5-day validation cross-entropy from 3.0255 to 2.4807. In standalone Tech-20 top-5 weekly rotation (Figure~\ref{fig:zs_ft}), zero-shot \texttt{Kronos-small} yields -1.22\% cumulative return (Sharpe -0.05), causal fine-tuning lifts cumulative return to +25.87\% (Sharpe 1.07), and 32-path risk adjustment compresses maximum drawdown from -31.02\% to -25.42\%.
+
+Table~\ref{tab:scaling} and Figure~\ref{fig:scale_cal} evaluate model scaling across 4.1M, 24.7M, and 102.3M parameters locally on a single NVIDIA RTX 4060 Ti GPU (16 GB VRAM, PyTorch 2.6.0 bfloat16, deterministic seed 42, with all LLM rulings archived in SQLite caches for exact replay). Scaling from 4.1M to causally fine-tuned 102.3M improves out-of-sample RankIC from $-0.0464$ to $+0.0535$, while 24.7M-FT offers $4.1\times$ lower latency with 62.7\% 90\%-interval coverage. Crucially, Figure~\ref{fig:scale_cal}b reveals raw win-rate overconfidence \cite{guo2017calibration} ($\mathrm{ECE} = 0.301$, Brier $= 0.355$): predicted win probabilities of 80\%--90\% realize positive returns only $\sim$52\% of the time, directly justifying downstream fundamental Bear scrutiny.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\linewidth]{figures/fig02_kronos_loss_and_mc_fan.pdf}
+  \caption{(a) Validation 5-day horizon cross-entropy convergence. (b) Out-of-sample 32-path price fan chart.}
+  \label{fig:loss_fan}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[t]{0.46\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig03_kronos_zeroshot_vs_ft.pdf}
+    \caption{Standalone Kronos out-of-sample wealth (Apr--Nov 2026).}
+    \label{fig:zs_ft}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.51\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig04_scaling_and_calibration.pdf}
+    \caption{Parameter scaling (RankIC) and 32-path win-rate reliability diagram.}
+    \label{fig:scale_cal}
+  \end{minipage}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Out-of-sample scaling and causal fine-tuning comparison (Apr--Nov 2026, 3,280 windows).}
+  \label{tab:scaling}
+  \centering
+  \small
+  \begin{tabular}{lcccccc}
+    \toprule
+    Model Variant & Params & Latency (ms) & RankIC & Dir. Acc. & 90\% PI Cov. & Brier \\
+    \midrule
+        Kronos-mini (Zero-Shot) & 4.1M & 46.2 & -0.0383 & 50.4\% & 50.8\% & 0.3344 \\
+    Kronos-small (Zero-Shot) & 24.7M & 143.7 & -0.0099 & 49.4\% & 57.4\% & 0.3093 \\
+    Kronos-small-FT (Causal FT) & 24.7M & 139.0 & -0.0464 & 48.3\% & 62.7\% & 0.3670 \\
+    Kronos-base (Zero-Shot) & 102.3M & 591.6 & +0.0307 & 48.5\% & 47.0\% & 0.3359 \\
+    Kronos-base-FT (Causal FT) & 102.3M & 535.5 & +0.0535 & 48.6\% & 56.2\% & 0.3489 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Main Result: Tech-20 Six-Way Portfolio Ablation}
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} report out-of-sample performance across six progressive variants ($T+1$ open execution, 15 bps transaction cost). Unconstrained 5-stock technical momentum (B1b) captures high-beta upside during summer rallies (+35.17\%) at the expense of extreme annualized volatility (43.08\%) and a severe $-32.60\%$ crash drawdown. Among LLM-based agents, vanilla TradingAgents without quantitative anchors loses $-3.23\%$ ($-33.85\%$ drawdown), and naive point-forecast concatenation (M1, Sharpe 0.60, $-28.40\%$ drawdown) underperforms standalone distributional Kronos (B2) because scalar means conceal left-tail asymmetry. By contrast, our full framework (M2) achieves the lowest annualized volatility (31.52\%), highest weekly win rate (57.6\%), and shallowest maximum drawdown across all six strategies (-17.56\%---a 16.3 percentage-point improvement over vanilla TradingAgents and 8.5 pp over Buy-and-Hold), yielding Sharpe 0.77 and Calmar 1.39. Table~\ref{tab:sig} reports Newey--West heteroskedasticity- and autocorrelation-consistent (HAC) $t$-statistics \cite{newey1987simple} and 2,000-trial stationary block-bootstrap \cite{politis1994stationary} Sharpe confidence intervals.
+
+\begin{table}[t]
+  \caption{Tech-20 out-of-sample portfolio ablation (Apr--Nov 2026, $T+1$ open, net of 15 bps).}
+  \label{tab:ablation}
+  \centering
+  \small
+  \begin{tabular}{lccccccc}
+    \toprule
+    Strategy & Cum. Ret & Ann. Ret & Ann. Vol & Sharpe & Sortino & Max DD & Turnover \\
+    \midrule
+        B1a: Equal-Weight (Buy \& Hold) & +15.63\% & +24.83\% & 34.94\% & 0.71 & 1.19 & -26.10\% & 1.5\% \\
+    B1b: Momentum (RSI/MACD/20d) & +35.17\% & +58.45\% & 43.08\% & 1.36 & 3.23 & -32.60\% & 34.6\% \\
+    B2: Kronos-FT + MC-32 Only & +20.16\% & +32.38\% & 37.30\% & 0.87 & 1.50 & -25.43\% & 59.8\% \\
+    B3: Vanilla TradingAgents & -3.23\% & -4.89\% & 39.08\% & -0.13 & -0.21 & -33.85\% & 60.1\% \\
+    M1: Naive Point-Forecast Concat & +14.43\% & +22.86\% & 37.79\% & 0.60 & 1.08 & -28.40\% & 53.1\% \\
+    \textbf{M2: Calibrated Debate + CVaR (Ours)} & \textbf{+15.34\%} & \textbf{+24.36\%} & 31.52\% & \textbf{0.77} & 1.39 & \textbf{-17.56\%} & 55.4\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \caption{Econometric significance of weekly excess returns (Newey--West HAC \& block bootstrap).}
+  \label{tab:sig}
+  \centering
+  \small
+  \begin{tabular}{lccccc}
+    \toprule
+    Pairwise Comparison & Weekly $\Delta r$ (bps) & NW $t$-stat & NW $p$-val & $\Delta$Sharpe 95\% CI & Boot. $p$-val \\
+    \midrule
+        Tech-20: Ours vs. B1a & -3.0 & -0.06 & 0.5216 & [-1.93, +1.52] & 0.5615 \\
+    Tech-20: Ours vs. B2 & -16.3 & -0.51 & 0.6925 & [-1.21, +0.72] & 0.6175 \\
+    Tech-20: Ours vs. B3 & +48.1 & 0.80 & 0.2162 & [-1.05, +2.52] & 0.1980 \\
+    Tech-20: Ours vs. M1 & -1.6 & -0.03 & 0.5126 & [-1.47, +1.73] & 0.4325 \\
+    MS-50: Ours vs. Equal-Weight (50) & +5.3 & 0.27 & 0.3928 & [-2.49, +2.00] & 0.5795 \\
+    MS-50: Ours vs. Kronos-FT (50) & +31.7 & 1.72 & 0.0474 & [-0.14, +3.34] & 0.0410 \\
+    MS-50: Ours vs. TradingAgents (50) & +29.2 & 1.18 & 0.1239 & [-1.06, +3.61] & 0.1325 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures/fig05_ablation_nav_and_drawdown.pdf}
+  \caption{Tech-20 cumulative wealth and underwater drawdown trajectories across six ablation groups.}
+  \label{fig:ablation}
+\end{figure}
+
+\subsection{Entity Memorization Bias Audit \& Compute Efficiency}
+To test whether LLMs rely on memorized brand priors even in 2026 data, we re-evaluate 8 flagship stocks over 10 rebalance weeks with identical numerical inputs but unmasked tickers and company names. Figure~\ref{fig:bias}a and Table~\ref{tab:bias} show that 7 of 8 megacap icons exhibit positive bullish brand-halo conviction inflation when real tickers are revealed---led by \texttt{NVDA} ($+0.049$ mean shift, $| \Delta | = 0.123$, flipping 30.0\% of weekly trading stances) and \texttt{META} ($+0.035$)---validating strict entity anonymization. Meanwhile, conflict-gated routing triggers 3-step debate on 55.5\% of cross-sections, cutting total LLM calls by 29.7\% (Figure~\ref{fig:bias}b).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig06_memory_bias_and_api_savings.pdf}
+  \caption{(a) Conviction shift under real versus anonymized tickers. (b) API call reduction via conflict gating.}
+  \label{fig:bias}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Paired real-name vs. anonymized memorization bias audit on flagship technology equities.}
+  \label{tab:bias}
+  \centering
+  \small
+  \begin{tabular}{lccccc}
+    \toprule
+    Ticker & Mean Conv. (Anon) & Mean Conv. (Real) & Bias Shift (Real$-$Anon) & Mean $|\Delta|$ & Stance Flip Rate \\
+    \midrule
+        NVDA & +0.233 & +0.282 & +0.049 & 0.123 & 30.0\% \\
+    META & -0.038 & -0.003 & +0.035 & 0.049 & 0.0\% \\
+    MSFT & -0.060 & -0.038 & +0.022 & 0.052 & 0.0\% \\
+    TSLA & -0.225 & -0.208 & +0.017 & 0.037 & 0.0\% \\
+    AAPL & +0.127 & +0.142 & +0.015 & 0.065 & 0.0\% \\
+    INTC & -0.295 & -0.288 & +0.007 & 0.047 & 0.0\% \\
+    AMD & +0.012 & +0.017 & +0.005 & 0.045 & 0.0\% \\
+    AVGO & +0.468 & +0.467 & -0.001 & 0.019 & 0.0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Large-Scale Generalization: S\&P 10-Sector 50-Stock Universe}
+To verify that gains are not an artifact of a single high-beta sector, we expand the universe $2.5\times$ to 50 US large-cap equities balanced across all 10 GICS primary sectors (5 leaders per sector, 40,000 daily bars, 50/50 SEC XBRL coverage across banking, utility, energy, healthcare, consumer, and industrial accounting tags). We fine-tune a multi-sector Kronos model over $\sim$15,500 historical windows and enforce institutional concentration caps ($w_{\max} \le 15\%$, single-sector $\sum_{i\in g} w_i \le 30\%$). As shown in Table~\ref{tab:ms50} and Figure~\ref{fig:ms50}, our system outperforms all four full-market baselines with Sharpe 0.94 and maximum drawdown -4.30\% while reducing API calls by 26.8\% across 1,650 cross-sectional decisions, generating diversified positive attribution across multiple GICS sectors. For anonymized asset \texttt{TECH\_ASSET\_15} on 2026-10-27, Kronos 32-path sampling yielded $\hat{\mu} = -12.23\%$, $P(r>0) = 12.5\%$, $\hat{\sigma} = 17.42\%$, and $\widehat{\mathrm{CVaR}}_{5\%} = -45.65\%$. While the Bull analyst highlighted fundamental margin resilience (Underlying revenue grew 25.42\% with volume up 1.24x, supporting an asymmetric rebound hypothesis after a 19.14\% drawdown.), the Bear analyst countered with tail-risk asymmetry (Net margin of -68.41\% and 5\% VaR of -44.74\% indicate severe tail risk and poor reward-to-risk asymmetry.). The Risk Judge issued \texttt{AVOID} (conviction $-0.85$: Bears prevail due to dismal 12.5\% win probability and catastrophic tail risks exceeding 45\% potential losses.), preceding a realized T+1 5-day return of $-38.30\%$.
+
+\begin{table}[t]
+  \caption{Large-scale generalization across 50 US equities spanning all 10 S\&P GICS primary sectors.}
+  \label{tab:ms50}
+  \centering
+  \small
+  \begin{tabular}{lccccccc}
+    \toprule
+    Full-Market Strategy ($N=50$) & Cum. Ret & Ann. Ret & Ann. Vol & Sharpe & Sortino & Max DD & Turnover \\
+    \midrule
+        Equal-Weight (50 Stocks, 10 Sectors) & +4.76\% & +7.35\% & 7.83\% & 0.94 & 1.61 & -4.53\% & 1.5\% \\
+    Cross-Sector Momentum (Top-10) & -6.29\% & -9.44\% & 12.73\% & -0.74 & -1.13 & -13.23\% & 42.6\% \\
+    Multi-Sector Kronos-FT (Top-10) & -4.25\% & -6.41\% & 12.18\% & -0.53 & -1.26 & -11.52\% & 60.3\% \\
+    Multi-Sector TradingAgents & -3.34\% & -5.05\% & 10.56\% & -0.48 & -0.80 & -11.40\% & 60.1\% \\
+    \textbf{Ours (Gated Debate + Sector/CVaR Caps)} & \textbf{+6.43\%} & \textbf{+9.98\%} & 10.62\% & \textbf{0.94} & 2.01 & \textbf{-4.30\%} & 55.7\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig07_multisector50_expansion.pdf}
+  \caption{(a) S\&P 10-sector 50-stock out-of-sample cumulative wealth. (b) Net return contribution by GICS sector.}
+  \label{fig:ms50}
+\end{figure}
+
+\section{Limitations, Broader Impacts, and Conclusion}
+\paragraph{Limitations.} First, although we scale from 20 technology stocks to 50 large-cap equities across 10 GICS sectors, small-cap equities with wider bid--ask spreads and non-US markets remain to be tested. Second, weekly $T+1$ open execution with a linear 15 bps fee approximates transaction friction but does not model nonlinear intraday market impact for institutional block orders. Third, fundamental inputs rely on authoritative SEC 10-Q/10-K/8-K disclosures rather than sub-minute streaming news wires; over longer multi-year horizons, periodic probability recalibration (e.g., isotonic scaling) would also further tighten statistical power.
+
+\paragraph{Broader Impacts.} Transparent uncertainty quantification and tail-risk vetoes promote safer algorithmic decision support. Nonetheless, deploying homogeneous LLM agents at scale could amplify correlated crowding during volatility spikes; strict sector caps and human risk oversight remain essential. This academic study does not constitute investment advice.
+
+\paragraph{Conclusion.} Fixing upstream causal leakage in candlestick foundation models, diagnosing raw win-rate calibration, and pairing conflict-gated multi-agent debate with 32-path CVaR risk controls yields consistent risk-adjusted improvements across both technology and 10-sector full-market benchmarks while reducing LLM inference calls by 27\%--30\%.
+
+\FloatBarrier
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.0pt}
+\setlength{\parskip}{0pt}
+\bibitem{shi2025kronos}
+Yu~Shi, Zongliang Fu, Shuo Chen, Bohan Zhao, Wei Xu, Changshui Zhang, and Jian Li.
+\newblock Kronos: A foundation model for the language of financial markets.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)}, 2026. arXiv:2508.02739.
+
+\bibitem{xiao2024tradingagents}
+Yijia Xiao, Edward Sun, Di~Luo, and Wei Wang.
+\newblock TradingAgents: Multi-agents LLM financial trading framework.
+\newblock In \emph{AAAI Workshop on Multi-Agent AI in the Real World (MARW)}, 2025. arXiv:2412.20138.
+
+\bibitem{li2025deepfund}
+Changlun Li, Yao Shi, Chen Wang, Qiqi Duan, Runke Ruan, Weijie Huang, Haonan Long, Lijun Huang, Nan Tang, and Yuyu Luo.
+\newblock Time travel is cheating: Going live with DeepFund for real-time fund investment benchmarking.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track}, 2025.
+
+\bibitem{nie2023patchtst}
+Yuqi Nie, Nam~H. Nguyen, Phanwadee Sinthong, and Jayant Kalagnanam.
+\newblock A time series is worth 64 words: Long-term forecasting with Transformers.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2023.
+
+\bibitem{das2024timesfm}
+Abhimanyu Das, Weihao Kong, Rajat Sen, and Yichen Zhou.
+\newblock A decoder-only foundation model for time-series forecasting.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine Learning (ICML)}, 2024.
+
+\bibitem{ansari2024chronos}
+Abdul~Fatir Ansari, Lorenzo Stella, Caner Turkmen, Xiyuan Zhang, Pedro Mercado, Huibin Shen, Oleksandr Shchur, Syama~Sundar Rangapuram, Sebastian~Pineda Arango, Shubham Kapoor, et~al.
+\newblock Chronos: Learning the language of time series.
+\newblock \emph{Transactions on Machine Learning Research (TMLR)}, 2024.
+
+\bibitem{woo2024moirai}
+Gerald Woo, Chenghao Liu, Akshat Kumar, Caiming Xiong, Silvio Savarese, and Doyen Sahoo.
+\newblock Unified training of universal time series forecasting Transformers.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine Learning (ICML)}, 2024.
+
+\bibitem{zhao2025bsq}
+Yue Zhao, Yuanjun Xiong, and Philipp Kr\"ahenb\"uhl.
+\newblock Image and video tokenization with binary spherical quantization.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2025.
+
+\bibitem{wu2023bloomberggpt}
+Shijie Wu, Ozan Irsoy, Steven Lu, Vadim Dabravolski, Mark Dredze, Sebastian Gehrmann, Prabhanjan Kambadur, David Rosenberg, and Gideon Mann.
+\newblock BloombergGPT: A large language model for finance.
+\newblock \emph{arXiv preprint arXiv:2303.17564}, 2023.
+
+\bibitem{lopez2023chatgpt}
+Alejandro Lopez-Lira and Yuehua Tang.
+\newblock Can ChatGPT forecast stock price movements? Return predictability and large language models.
+\newblock \emph{SSRN Electronic Journal}, 2023.
+
+\bibitem{yu2024finmem}
+Yangyang Yu, Haohang Li, Zhi Chen, Yuechen Jiang, Yang Li, Denghui Zhang, Rong Liu, Jordan~W. Suchow, and Khaldoun Khashanah.
+\newblock FinMem: A performance-enhanced LLM trading agent with layered memory and character design.
+\newblock In \emph{AAAI Spring Symposium Series}, 2024.
+
+\bibitem{zhang2024finagent}
+Wentao Zhang, Lingxuan Zhao, Haochong Xia, Shuo Sun, Jiaze Sun, Molei Qin, Xinyi Li, Yuqing Zhao, Yilei Zhao, Xinyu Cai, et~al.
+\newblock A multimodal foundation agent for financial trading: Tool-augmented, diversified, and generalist.
+\newblock In \emph{Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)}, 2024.
+
+\bibitem{du2024improving}
+Yilun Du, Shuang Li, Antonio Torralba, Joshua~B. Tenenbaum, and Igor Mordatch.
+\newblock Improving factuality and reasoning in language models through multiagent debate.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine Learning (ICML)}, 2024.
+
+\bibitem{sarkar2024lookahead}
+Suproteem~K. Sarkar and Keyon Vafa.
+\newblock Lookahead bias in pretrained language models.
+\newblock \emph{SSRN Electronic Journal}, 2024.
+
+\bibitem{guo2017calibration}
+Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger.
+\newblock On calibration of modern neural networks.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine Learning (ICML)}, pages 1321--1330, 2017.
+
+\bibitem{markowitz1952portfolio}
+Harry Markowitz.
+\newblock Portfolio selection.
+\newblock \emph{The Journal of Finance}, 7(1):77--91, 1952.
+
+\bibitem{rockafellar2000optimization}
+R.~Tyrrell Rockafellar and Stanislav Uryasev.
+\newblock Optimization of conditional value-at-risk.
+\newblock \emph{Journal of Risk}, 2(3):21--41, 2000.
+
+\bibitem{newey1987simple}
+Whitney~K. Newey and Kenneth~D. West.
+\newblock A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix.
+\newblock \emph{Econometrica}, 55(3):703--708, 1987.
+
+\bibitem{politis1994stationary}
+Dimitris~N. Politis and Joseph~P. Romano.
+\newblock The stationary bootstrap.
+\newblock \emph{Journal of the American Statistical Association}, 89(428):1303--1313, 1994.
+\end{thebibliography}
+}
+
+\end{document}

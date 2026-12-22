@@ -1,0 +1,101 @@
+{
+  "ece_32path": 0.3009,
+  "brier_32path": 0.355,
+  "calibration_bins": [
+    {
+      "bin_mid": 0.062,
+      "avg_pred_prob": 0.0388,
+      "empirical_win_freq": 0.5498,
+      "count": 331
+    },
+    {
+      "bin_mid": 0.188,
+      "avg_pred_prob": 0.1667,
+      "empirical_win_freq": 0.5527,
+      "count": 313
+    },
+    {
+      "bin_mid": 0.312,
+      "avg_pred_prob": 0.2946,
+      "empirical_win_freq": 0.5888,
+      "count": 321
+    },
+    {
+      "bin_mid": 0.438,
+      "avg_pred_prob": 0.422,
+      "empirical_win_freq": 0.5759,
+      "count": 290
+    },
+    {
+      "bin_mid": 0.562,
+      "avg_pred_prob": 0.5494,
+      "empirical_win_freq": 0.4399,
+      "count": 316
+    },
+    {
+      "bin_mid": 0.688,
+      "avg_pred_prob": 0.6755,
+      "empirical_win_freq": 0.522,
+      "count": 454
+    },
+    {
+      "bin_mid": 0.812,
+      "avg_pred_prob": 0.8,
+      "empirical_win_freq": 0.4982,
+      "count": 566
+    },
+    {
+      "bin_mid": 0.938,
+      "avg_pred_prob": 0.9257,
+      "empirical_win_freq": 0.5152,
+      "count": 689
+    }
+  ],
+  "scaling_table": [
+    {
+      "模型版本": "Kronos-mini (4.1M 未微调)",
+      "参数量(M)": 4.1,
+      "单标的采样耗时(ms)": 46.24,
+      "样本外RankIC": -0.0383,
+      "方向命中率": 0.5045,
+      "90%区间覆盖率": 0.5076,
+      "Brier概率误差": 0.3344
+    },
+    {
+      "模型版本": "Kronos-small (24.7M 未微调)",
+      "参数量(M)": 24.7,
+      "单标的采样耗时(ms)": 143.67,
+      "样本外RankIC": -0.0099,
+      "方向命中率": 0.4939,
+      "90%区间覆盖率": 0.5742,
+      "Brier概率误差": 0.3093
+    },
+    {
+      "模型版本": "Kronos-small-FT (24.7M 微调)",
+      "参数量(M)": 24.7,
+      "单标的采样耗时(ms)": 138.98,
+      "样本外RankIC": -0.0464,
+      "方向命中率": 0.4833,
+      "90%区间覆盖率": 0.6273,
+      "Brier概率误差": 0.367
+    },
+    {
+      "模型版本": "Kronos-base (102.3M 未微调)",
+      "参数量(M)": 102.3,
+      "单标的采样耗时(ms)": 591.57,
+      "样本外RankIC": 0.0307,
+      "方向命中率": 0.4848,
+      "90%区间覆盖率": 0.4697,
+      "Brier概率误差": 0.3359
+    },
+    {
+      "模型版本": "Kronos-base-FT (102.3M 微调)",
+      "参数量(M)": 102.3,
+      "单标的采样耗时(ms)": 535.55,
+      "样本外RankIC": 0.0535,
+      "方向命中率": 0.4864,
+      "90%区间覆盖率": 0.5621,
+      "Brier概率误差": 0.3489
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "total_ohlcv_bars": 16000,
+  "context_panel_rows": 5940,
+  "sec_ticker_coverage": "20/20",
+  "rev_yoy_non_null_ratio": 1.0,
+  "earnings_window_10d_ratio": 0.1296,
+  "anonymization_leak_violations": 0
+}

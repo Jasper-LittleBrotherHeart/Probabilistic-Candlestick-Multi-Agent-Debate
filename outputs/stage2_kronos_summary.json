@@ -1,0 +1,87 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 4060 Ti",
+  "window_counts": {
+    "train": 6200,
+    "val": 2420,
+    "test": 3280
+  },
+  "tokenizer_val_loss_init_vs_best": [
+    -0.019351,
+    -0.022029
+  ],
+  "predictor_val_loss_init_vs_best": [
+    3.0255,
+    2.48073
+  ],
+  "training_history": {
+    "tokenizer_val_loss": [
+      -0.019351,
+      -0.021521,
+      -0.021979,
+      -0.022029
+    ],
+    "predictor_train_loss": [
+      3.03048,
+      2.92224,
+      2.74439,
+      2.50909,
+      2.39462,
+      2.3404,
+      2.31814,
+      2.30702
+    ],
+    "predictor_val_horizon_loss": [
+      3.0255,
+      2.9512,
+      2.8968,
+      2.68664,
+      2.55576,
+      2.50733,
+      2.48783,
+      2.48289,
+      2.48073
+    ]
+  },
+  "system1_test_metrics": {
+    "EqualWeight_BuyHold": {
+      "Cumulative_Return": 0.1562,
+      "Annualized_Return": 0.2482,
+      "Sharpe_Ratio": 0.7101,
+      "Max_Drawdown": -0.261
+    },
+    "Kronos_Small_ZeroShot": {
+      "IC_mean": -0.0167,
+      "RankIC_mean": 0.0085,
+      "RankIC_IR": 0.0358,
+      "Directional_Acc": 0.5098,
+      "PI90_Coverage": 0.5009,
+      "Cumulative_Return": -0.0122,
+      "Annualized_Return": -0.0186,
+      "Sharpe_Ratio": -0.053,
+      "Max_Drawdown": -0.2724
+    },
+    "Kronos_Small_FT_Mean": {
+      "IC_mean": 0.0135,
+      "RankIC_mean": 0.0047,
+      "RankIC_IR": 0.0189,
+      "Directional_Acc": 0.486,
+      "PI90_Coverage": 0.6585,
+      "Cumulative_Return": 0.2587,
+      "Annualized_Return": 0.4211,
+      "Sharpe_Ratio": 1.0715,
+      "Max_Drawdown": -0.3102
+    },
+    "Kronos_Small_FT_MC32_RiskAdj": {
+      "IC_mean": 0.0068,
+      "RankIC_mean": 0.0093,
+      "RankIC_IR": 0.039,
+      "Directional_Acc": 0.4808,
+      "PI90_Coverage": 0.6585,
+      "Cumulative_Return": 0.202,
+      "Annualized_Return": 0.3245,
+      "Sharpe_Ratio": 0.8699,
+      "Max_Drawdown": -0.2542
+    }
+  },
+  "high_uncertainty_ratio_test": 0.3006
+}

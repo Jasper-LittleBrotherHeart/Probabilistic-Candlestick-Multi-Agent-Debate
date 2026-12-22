@@ -1,0 +1,1019 @@
+15:53:19 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+15:53:19 [INFO] 正在创建独立 Python 虚拟环境: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv
+15:53:19 [INFO] 执行命令: C:\ProgramData\anaconda3\python.exe -m venv C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv
+15:53:30 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -m pip install --upgrade pip --quiet
+  WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)'))': /packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl.metadata
+15:53:47 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cu124 --no-warn-script-location
+Looking in indexes: https://download.pytorch.org/whl/cu124
+Collecting torch
+  Downloading torch-2.6.0%2Bcu124-cp311-cp311-win_amd64.whl.metadata (28 kB)
+Collecting filelock (from torch)
+  Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.10.0 (from torch)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting networkx (from torch)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting sympy==1.13.1 (from torch)
+  Downloading sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch)
+  Downloading markupsafe-3.0.3-cp311-cp311-win_amd64.whl.metadata (2.8 kB)
+Downloading torch-2.6.0%2Bcu124-cp311-cp311-win_amd64.whl (2532.4 MB)
+16:00:14 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+16:00:14 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -m pip install --upgrade pip -i https://mirrors.aliyun.com/pypi/simple/ --quiet
+16:00:15 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -m pip install torch -i https://mirror.nju.edu.cn/pytorch/whl/cu124 --extra-index-url https://mirrors.aliyun.com/pypi/simple/ --no-warn-script-location
+Looking in indexes: https://mirror.nju.edu.cn/pytorch/whl/cu124, https://mirrors.aliyun.com/pypi/simple/
+Collecting torch
+  Downloading torch-2.15.0-cp311-cp311-win_amd64.whl (126.7 MB)
+16:00:49 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+16:00:49 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -m pip install --upgrade pip -i https://mirrors.aliyun.com/pypi/simple/ --quiet
+16:00:49 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -m pip install torch==2.6.0+cu124 -i https://mirror.nju.edu.cn/pytorch/whl/cu124 --extra-index-url https://mirrors.aliyun.com/pypi/simple/ --no-warn-script-location
+Looking in indexes: https://mirror.nju.edu.cn/pytorch/whl/cu124, https://mirrors.aliyun.com/pypi/simple/
+Collecting torch==2.6.0+cu124
+  Downloading torch-2.6.0%2Bcu124-cp311-cp311-win_amd64.whl.metadata (28 kB)
+Collecting filelock (from torch==2.6.0+cu124)
+  Downloading filelock-4.4.1-py3-none-any.whl (245 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.6.0+cu124)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting networkx (from torch==2.6.0+cu124)
+  Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+     ---------------------------------------- 2.1/2.1 MB 56.3 kB/s  0:00:36
+Collecting jinja2 (from torch==2.6.0+cu124)
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Collecting fsspec (from torch==2.6.0+cu124)
+  Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Collecting sympy==1.13.1 (from torch==2.6.0+cu124)
+  Downloading sympy-1.13.1-py3-none-any.whl (6.2 MB)
+     ---------------------------------------- 6.2/6.2 MB 68.2 kB/s  0:01:30
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.6.0+cu124)
+  Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+     ---------------------------------------- 536.2/536.2 kB 84.3 kB/s  0:00:06
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.6.0+cu124)
+  Downloading markupsafe-3.0.4-cp311-cp311-win_amd64.whl (14 kB)
+Downloading torch-2.6.0%2Bcu124-cp311-cp311-win_amd64.whl (2532.4 MB)
+16:05:10 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+16:05:56 [INFO]   [进度 1.5%] 高速直连下载 CUDA PyTorch: 35 / 2415 MB (19.7 MB/s)
+16:06:02 [INFO]   [进度 7.9%] 高速直连下载 CUDA PyTorch: 192 / 2415 MB (24.6 MB/s)
+16:06:08 [INFO]   [进度 14.5%] 高速直连下载 CUDA PyTorch: 350 / 2415 MB (25.3 MB/s)
+16:06:14 [INFO]   [进度 21.0%] 高速直连下载 CUDA PyTorch: 506 / 2415 MB (25.5 MB/s)
+16:06:20 [INFO]   [进度 27.5%] 高速直连下载 CUDA PyTorch: 663 / 2415 MB (25.7 MB/s)
+16:06:26 [INFO]   [进度 33.9%] 高速直连下载 CUDA PyTorch: 820 / 2415 MB (25.7 MB/s)
+16:06:32 [INFO]   [进度 40.4%] 高速直连下载 CUDA PyTorch: 976 / 2415 MB (25.8 MB/s)
+16:06:38 [INFO]   [进度 46.9%] 高速直连下载 CUDA PyTorch: 1133 / 2415 MB (25.8 MB/s)
+16:06:44 [INFO]   [进度 53.4%] 高速直连下载 CUDA PyTorch: 1290 / 2415 MB (25.9 MB/s)
+16:06:50 [INFO]   [进度 59.9%] 高速直连下载 CUDA PyTorch: 1447 / 2415 MB (25.9 MB/s)
+16:06:56 [INFO]   [进度 66.6%] 高速直连下载 CUDA PyTorch: 1608 / 2415 MB (25.9 MB/s)
+16:07:02 [INFO]   [进度 73.1%] 高速直连下载 CUDA PyTorch: 1765 / 2415 MB (25.9 MB/s)
+16:07:08 [INFO]   [进度 79.6%] 高速直连下载 CUDA PyTorch: 1922 / 2415 MB (25.9 MB/s)
+16:07:14 [INFO]   [进度 86.1%] 高速直连下载 CUDA PyTorch: 2079 / 2415 MB (25.9 MB/s)
+16:07:20 [INFO]   [进度 92.6%] 高速直连下载 CUDA PyTorch: 2236 / 2415 MB (26.0 MB/s)
+16:07:26 [INFO]   [进度 98.9%] 高速直连下载 CUDA PyTorch: 2389 / 2415 MB (25.9 MB/s)
+16:07:29 [INFO] CUDA PyTorch 安装包下载完成 (2415.0 MB, 耗时 94.7s)
+16:07:29 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -c import sys, runpy, urllib.request; urllib.request.getproxies = lambda: {}; urllib.request.getproxies_registry = lambda: {}; sys.argv = ['pip'] + ['install', 'C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\FinTech_Final_Project\\.cache\\torch-2.6.0+cu124-cp311-cp311-win_amd64.whl', '-i', 'https://mirrors.aliyun.com/pypi/simple/', '--no-warn-script-location']; runpy.run_module('pip', run_name='__main__')
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple/
+Processing .\.cache\torch-2.6.0+cu124-cp311-cp311-win_amd64.whl
+Collecting filelock (from torch==2.6.0+cu124)
+  Using cached filelock-4.4.1-py3-none-any.whl (245 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.6.0+cu124)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting networkx (from torch==2.6.0+cu124)
+  Using cached networkx-3.6.1-py3-none-any.whl (2.1 MB)
+Collecting jinja2 (from torch==2.6.0+cu124)
+  Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Collecting fsspec (from torch==2.6.0+cu124)
+  Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Collecting sympy==1.13.1 (from torch==2.6.0+cu124)
+  Using cached sympy-1.13.1-py3-none-any.whl (6.2 MB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.6.0+cu124)
+  Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.6.0+cu124)
+  Using cached markupsafe-3.0.4-cp311-cp311-win_amd64.whl (14 kB)
+Installing collected packages: mpmath, typing-extensions, sympy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+Successfully installed MarkupSafe-3.0.4 filelock-4.4.1 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.6.1 sympy-1.13.1 torch-2.6.0+cu124 typing-extensions-4.16.0
+16:12:36 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -c import sys, runpy, urllib.request; urllib.request.getproxies = lambda: {}; urllib.request.getproxies_registry = lambda: {}; sys.argv = ['pip'] + ['install', '-i', 'https://mirrors.aliyun.com/pypi/simple/', 'einops>=0.7.0', 'huggingface_hub>=0.26.0', 'safetensors>=0.4.3', 'yfinance>=0.2.40', 'pyarrow', 'scipy', 'matplotlib', 'requests', 'tqdm', 'google-genai>=1.5.0', 'pydantic>=2.6.0', 'python-pptx>=1.0.2', 'tabulate', '--no-warn-script-location']; runpy.run_module('pip', run_name='__main__')
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple/
+Collecting einops>=0.7.0
+  Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+Collecting huggingface_hub>=0.26.0
+  Downloading huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+     ---------------------------------------- 867.1/867.1 kB 93.1 kB/s  0:00:09
+Collecting safetensors>=0.4.3
+  Downloading safetensors-0.8.0-cp310-abi3-win_amd64.whl (355 kB)
+Collecting yfinance>=0.2.40
+  Downloading yfinance-1.8.0-py3-none-any.whl (158 kB)
+Collecting pyarrow
+  Downloading pyarrow-26.0.1-cp311-cp311-win_amd64.whl (29.0 MB)
+16:18:21 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+16:18:30 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -c import sys, runpy, urllib.request, pip._vendor.urllib.request as pur; urllib.request.getproxies = lambda: {}; urllib.request.getproxies_registry = lambda: {}; pur.getproxies = lambda: {}; pur.getproxies_registry = lambda: {}; sys.argv = ['pip'] + ['install', '-i', 'https://mirrors.aliyun.com/pypi/simple/', 'einops>=0.7.0', 'huggingface_hub>=0.26.0', 'safetensors>=0.4.3', 'yfinance>=0.2.40', 'pyarrow', 'scipy', 'matplotlib', 'requests', 'tqdm', 'google-genai>=1.5.0', 'pydantic>=2.6.0', 'python-pptx>=1.0.2', 'tabulate', '--no-warn-script-location']; runpy.run_module('pip', run_name='__main__')
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pip._vendor.urllib'
+16:18:30 [ERROR] 流水线运行遇到异常: 子进程退出码非零 (1): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -c import sys, runpy, urllib.request, pip._vendor.urllib.request as pur; urllib.request.getproxies = lambda: {}; urllib.request.getproxies_registry = lambda: {}; pur.getproxies = lambda: {}; pur.getproxies_registry = lambda: {}; sys.argv = ['pip'] + ['install', '-i', 'https://mirrors.aliyun.com/pypi/simple/', 'einops>=0.7.0', 'huggingface_hub>=0.26.0', 'safetensors>=0.4.3', 'yfinance>=0.2.40', 'pyarrow', 'scipy', 'matplotlib', 'requests', 'tqdm', 'google-genai>=1.5.0', 'pydantic>=2.6.0', 'python-pptx>=1.0.2', 'tabulate', '--no-warn-script-location']; runpy.run_module('pip', run_name='__main__')
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 226, in main
+    ensure_gpu_environment(logger)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 199, in ensure_gpu_environment
+    run_direct_pip([
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 154, in run_direct_pip
+    run_streamed([str(VENV_PYTHON), "-c", code], logger, env=direct_env)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 56, in run_streamed
+    raise RuntimeError(f"子进程退出码非零 ({ret}): {' '.join(str(x) for x in cmd)}")
+RuntimeError: 子进程退出码非零 (1): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -c import sys, runpy, urllib.request, pip._vendor.urllib.request as pur; urllib.request.getproxies = lambda: {}; urllib.request.getproxies_registry = lambda: {}; pur.getproxies = lambda: {}; pur.getproxies_registry = lambda: {}; sys.argv = ['pip'] + ['install', '-i', 'https://mirrors.aliyun.com/pypi/simple/', 'einops>=0.7.0', 'huggingface_hub>=0.26.0', 'safetensors>=0.4.3', 'yfinance>=0.2.40', 'pyarrow', 'scipy', 'matplotlib', 'requests', 'tqdm', 'google-genai>=1.5.0', 'pydantic>=2.6.0', 'python-pptx>=1.0.2', 'tabulate', '--no-warn-script-location']; runpy.run_module('pip', run_name='__main__')
+16:19:09 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+16:19:12 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -c import sys, runpy, urllib.request; import pip._vendor.requests.sessions as rs, pip._vendor.requests.utils as ru; urllib.request.getproxies = lambda: {}; urllib.request.getproxies_registry = lambda: {}; ru.get_environ_proxies = lambda *a, **kw: {}; ru.getproxies = lambda: {}; _orig_init = rs.Session.__init__; rs.Session.__init__ = lambda self, *a, **kw: (_orig_init(self, *a, **kw), setattr(self, 'trust_env', False))[0]; sys.argv = ['pip'] + ['install', '-i', 'https://mirrors.aliyun.com/pypi/simple/', 'einops>=0.7.0', 'huggingface_hub>=0.26.0', 'safetensors>=0.4.3', 'yfinance>=0.2.40', 'pyarrow', 'scipy', 'matplotlib', 'requests', 'tqdm', 'google-genai>=1.5.0', 'pydantic>=2.6.0', 'python-pptx>=1.0.2', 'tabulate', '--no-warn-script-location']; runpy.run_module('pip', run_name='__main__')
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple/
+Collecting einops>=0.7.0
+  Using cached einops-0.8.2-py3-none-any.whl (65 kB)
+Collecting huggingface_hub>=0.26.0
+  Using cached huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+16:19:13 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+Collecting safetensors>=0.4.3
+  Using cached safetensors-0.8.0-cp310-abi3-win_amd64.whl (355 kB)
+Collecting yfinance>=0.2.40
+  Using cached yfinance-1.8.0-py3-none-any.whl (158 kB)
+Collecting pyarrow
+  Downloading pyarrow-26.0.1-cp311-cp311-win_amd64.whl (29.0 MB)
+16:19:16 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -c import sys, runpy, urllib.request; import pip._vendor.requests.sessions as rs, pip._vendor.requests.utils as ru; urllib.request.getproxies = lambda: {}; urllib.request.getproxies_registry = lambda: {}; ru.get_environ_proxies = lambda *a, **kw: {}; ru.getproxies = lambda: {}; _orig_init = rs.Session.__init__; rs.Session.__init__ = lambda self, *a, **kw: (_orig_init(self, *a, **kw), setattr(self, 'trust_env', False))[0]; sys.argv = ['pip'] + ['install', '-i', 'https://mirrors.aliyun.com/pypi/simple/', 'einops>=0.7.0', 'huggingface_hub>=0.26.0', 'safetensors>=0.4.3', 'yfinance>=0.2.40', 'pyarrow', 'scipy', 'matplotlib', 'requests', 'tqdm', 'google-genai>=1.5.0', 'pydantic>=2.6.0', 'python-pptx>=1.0.2', 'tabulate', '--no-warn-script-location']; runpy.run_module('pip', run_name='__main__')
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple/
+Collecting einops>=0.7.0
+  Using cached einops-0.8.2-py3-none-any.whl (65 kB)
+Collecting huggingface_hub>=0.26.0
+  Using cached huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+Collecting safetensors>=0.4.3
+  Using cached safetensors-0.8.0-cp310-abi3-win_amd64.whl (355 kB)
+Collecting yfinance>=0.2.40
+  Using cached yfinance-1.8.0-py3-none-any.whl (158 kB)
+Collecting pyarrow
+  Downloading pyarrow-26.0.1-cp311-cp311-win_amd64.whl (29.0 MB)
+16:24:02 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+16:24:07 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -c import sys, runpy, urllib.request; import pip._vendor.requests.sessions as rs, pip._vendor.requests.utils as ru; urllib.request.getproxies = lambda: {}; urllib.request.getproxies_registry = lambda: {}; ru.get_environ_proxies = lambda *a, **kw: {}; ru.getproxies = lambda: {}; _orig_init = rs.Session.__init__; rs.Session.__init__ = lambda self, *a, **kw: (_orig_init(self, *a, **kw), setattr(self, 'trust_env', False))[0]; sys.argv = ['pip'] + ['install', '-i', 'https://mirror.nju.edu.cn/pypi/web/simple', 'einops>=0.7.0', 'huggingface_hub>=0.26.0', 'safetensors>=0.4.3', 'yfinance>=0.2.40', 'google-genai>=1.5.0', 'python-pptx>=1.0.2', '--no-warn-script-location']; runpy.run_module('pip', run_name='__main__')
+Looking in indexes: https://mirror.nju.edu.cn/pypi/web/simple
+Collecting einops>=0.7.0
+  Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+Requirement already satisfied: huggingface_hub>=0.26.0 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (1.11.0)
+Collecting safetensors>=0.4.3
+  Downloading safetensors-0.8.0-cp310-abi3-win_amd64.whl (355 kB)
+Collecting yfinance>=0.2.40
+  Downloading yfinance-1.8.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting google-genai>=1.5.0
+  Downloading google_genai-3.9.0-py3-none-any.whl.metadata (70 kB)
+Collecting python-pptx>=1.0.2
+  Downloading python_pptx-1.0.2-py3-none-any.whl (472 kB)
+Requirement already satisfied: filelock>=3.10.0 in .\.venv\Lib\site-packages (from huggingface_hub>=0.26.0) (4.4.1)
+Requirement already satisfied: fsspec>=2023.5.0 in .\.venv\Lib\site-packages (from huggingface_hub>=0.26.0) (2026.9.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.4.3 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from huggingface_hub>=0.26.0) (1.4.3)
+Requirement already satisfied: httpx<1,>=0.23.0 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from huggingface_hub>=0.26.0) (0.28.1)
+Requirement already satisfied: packaging>=20.9 in C:\ProgramData\anaconda3\Lib\site-packages (from huggingface_hub>=0.26.0) (23.1)
+Requirement already satisfied: pyyaml>=5.1 in C:\ProgramData\anaconda3\Lib\site-packages (from huggingface_hub>=0.26.0) (6.0.1)
+Requirement already satisfied: tqdm>=4.42.1 in C:\ProgramData\anaconda3\Lib\site-packages (from huggingface_hub>=0.26.0) (4.65.0)
+Requirement already satisfied: typer in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from huggingface_hub>=0.26.0) (0.24.1)
+Requirement already satisfied: typing-extensions>=4.1.0 in .\.venv\Lib\site-packages (from huggingface_hub>=0.26.0) (4.16.0)
+Requirement already satisfied: anyio in C:\ProgramData\anaconda3\Lib\site-packages (from httpx<1,>=0.23.0->huggingface_hub>=0.26.0) (4.2.0)
+Requirement already satisfied: certifi in C:\ProgramData\anaconda3\Lib\site-packages (from httpx<1,>=0.23.0->huggingface_hub>=0.26.0) (2024.2.2)
+Requirement already satisfied: httpcore==1.* in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from httpx<1,>=0.23.0->huggingface_hub>=0.26.0) (1.0.9)
+Requirement already satisfied: idna in C:\ProgramData\anaconda3\Lib\site-packages (from httpx<1,>=0.23.0->huggingface_hub>=0.26.0) (3.4)
+Requirement already satisfied: h11>=0.16 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from httpcore==1.*->httpx<1,>=0.23.0->huggingface_hub>=0.26.0) (0.16.0)
+Requirement already satisfied: beautifulsoup4>=4.11.1 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (4.12.2)
+Collecting curl_cffi>=0.17 (from yfinance>=0.2.40)
+  Downloading curl_cffi-0.17.0-cp310-abi3-win_amd64.whl.metadata (19 kB)
+Requirement already satisfied: lxml>=4.9.0 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (4.9.3)
+Requirement already satisfied: numpy>=1.16.5 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (1.26.4)
+Requirement already satisfied: pandas>=1.3.0 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (2.1.4)
+Collecting peewee>=3.16.2 (from yfinance>=0.2.40)
+  Downloading peewee-4.5.3-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: platformdirs>=2.0.0 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (3.10.0)
+Requirement already satisfied: protobuf>=3.19.0 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (3.20.3)
+Requirement already satisfied: pytz>=2022.5 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (2023.3.post1)
+Requirement already satisfied: requests>=2.31 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (2.31.0)
+Collecting websockets>=13.0 (from yfinance>=0.2.40)
+  Downloading websockets-17.4-cp311-cp311-win_amd64.whl.metadata (6.5 kB)
+Collecting anyio (from httpx<1,>=0.23.0->huggingface_hub>=0.26.0)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting google-auth<3.0.0,>=2.56.0 (from google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0)
+  Downloading google_auth-2.63.4-py3-none-any.whl.metadata (6.0 kB)
+Collecting httpx2<3.0.0,>=2.0.0 (from google-genai>=1.5.0)
+  Downloading httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+Requirement already satisfied: pydantic<3.0.0,>=2.12.5 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from google-genai>=1.5.0) (2.13.3)
+Collecting tenacity<9.2.0,>=8.2.3 (from google-genai>=1.5.0)
+  Downloading tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+Requirement already satisfied: distro<2,>=1.7.0 in C:\ProgramData\anaconda3\Lib\site-packages (from google-genai>=1.5.0) (1.8.0)
+Requirement already satisfied: sniffio in C:\ProgramData\anaconda3\Lib\site-packages (from google-genai>=1.5.0) (1.3.0)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in C:\ProgramData\anaconda3\Lib\site-packages (from google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0) (0.2.8)
+Requirement already satisfied: cryptography>=38.0.3 in C:\ProgramData\anaconda3\Lib\site-packages (from google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0) (42.0.2)
+Collecting httpcore2==2.18.1 (from httpx2<3.0.0,>=2.0.0->google-genai>=1.5.0)
+  Downloading httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+Collecting idna (from httpx<1,>=0.23.0->huggingface_hub>=0.26.0)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3.0.0,>=2.0.0->google-genai>=1.5.0)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Requirement already satisfied: annotated-types>=0.6.0 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from pydantic<3.0.0,>=2.12.5->google-genai>=1.5.0) (0.7.0)
+Requirement already satisfied: pydantic-core==2.46.3 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from pydantic<3.0.0,>=2.12.5->google-genai>=1.5.0) (2.46.3)
+Requirement already satisfied: typing-inspection>=0.4.2 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from pydantic<3.0.0,>=2.12.5->google-genai>=1.5.0) (0.4.2)
+Requirement already satisfied: charset-normalizer<4,>=2 in C:\ProgramData\anaconda3\Lib\site-packages (from requests>=2.31->yfinance>=0.2.40) (2.0.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in C:\ProgramData\anaconda3\Lib\site-packages (from requests>=2.31->yfinance>=0.2.40) (2.0.7)
+Requirement already satisfied: Pillow>=3.3.2 in C:\ProgramData\anaconda3\Lib\site-packages (from python-pptx>=1.0.2) (10.2.0)
+Collecting XlsxWriter>=0.5.7 (from python-pptx>=1.0.2)
+  Downloading xlsxwriter-3.3.5-py3-none-any.whl.metadata (3.2 kB)
+Requirement already satisfied: soupsieve>1.2 in C:\ProgramData\anaconda3\Lib\site-packages (from beautifulsoup4>=4.11.1->yfinance>=0.2.40) (2.5)
+Requirement already satisfied: cffi>=1.12 in C:\ProgramData\anaconda3\Lib\site-packages (from cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0) (1.16.0)
+Requirement already satisfied: pycparser in C:\ProgramData\anaconda3\Lib\site-packages (from cffi>=1.12->cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0) (2.21)
+Collecting cffi>=1.12 (from cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0)
+  Downloading cffi-2.1.1-cp311-cp311-win_amd64.whl (185 kB)
+Collecting certifi (from httpx<1,>=0.23.0->huggingface_hub>=0.26.0)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: python-dateutil>=2.8.2 in C:\ProgramData\anaconda3\Lib\site-packages (from pandas>=1.3.0->yfinance>=0.2.40) (2.8.2)
+Requirement already satisfied: tzdata>=2022.1 in C:\ProgramData\anaconda3\Lib\site-packages (from pandas>=1.3.0->yfinance>=0.2.40) (2023.3)
+Requirement already satisfied: pyasn1<0.5.0,>=0.4.6 in C:\ProgramData\anaconda3\Lib\site-packages (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0) (0.4.8)
+Requirement already satisfied: six>=1.5 in C:\ProgramData\anaconda3\Lib\site-packages (from python-dateutil>=2.8.2->pandas>=1.3.0->yfinance>=0.2.40) (1.16.0)
+Requirement already satisfied: colorama in C:\ProgramData\anaconda3\Lib\site-packages (from tqdm>=4.42.1->huggingface_hub>=0.26.0) (0.4.6)
+Requirement already satisfied: click>=8.2.1 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from typer->huggingface_hub>=0.26.0) (8.3.2)
+Requirement already satisfied: shellingham>=1.3.0 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from typer->huggingface_hub>=0.26.0) (1.5.4)
+Requirement already satisfied: rich>=12.3.0 in C:\ProgramData\anaconda3\Lib\site-packages (from typer->huggingface_hub>=0.26.0) (13.3.5)
+Requirement already satisfied: annotated-doc>=0.0.2 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from typer->huggingface_hub>=0.26.0) (0.0.4)
+Requirement already satisfied: markdown-it-py<3.0.0,>=2.2.0 in C:\ProgramData\anaconda3\Lib\site-packages (from rich>=12.3.0->typer->huggingface_hub>=0.26.0) (2.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in C:\ProgramData\anaconda3\Lib\site-packages (from rich>=12.3.0->typer->huggingface_hub>=0.26.0) (2.15.1)
+Requirement already satisfied: mdurl~=0.1 in C:\ProgramData\anaconda3\Lib\site-packages (from markdown-it-py<3.0.0,>=2.2.0->rich>=12.3.0->typer->huggingface_hub>=0.26.0) (0.1.0)
+Downloading yfinance-1.8.0-py3-none-any.whl (158 kB)
+Downloading google_genai-3.9.0-py3-none-any.whl (1.5 MB)
+   ---------------------------------------- 1.5/1.5 MB 6.3 MB/s  0:00:00
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading google_auth-2.63.4-py3-none-any.whl (280 kB)
+Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading tenacity-9.1.4-py3-none-any.whl (28 kB)
+Downloading websockets-17.4-cp311-cp311-win_amd64.whl (219 kB)
+Downloading curl_cffi-0.17.0-cp310-abi3-win_amd64.whl (2.1 MB)
+   ---------------------------------------- 2.1/2.1 MB 3.6 MB/s  0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading peewee-4.5.3-py3-none-any.whl (194 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading xlsxwriter-3.3.5-py3-none-any.whl (192 kB)
+Installing collected packages: XlsxWriter, websockets, truststore, tenacity, safetensors, peewee, idna, einops, cffi, certifi, python-pptx, httpcore2, curl_cffi, anyio, yfinance, httpx2, google-auth, google-genai
+  Attempting uninstall: truststore
+    Found existing installation: truststore 0.8.0
+    Not uninstalling truststore at c:\programdata\anaconda3\lib\site-packages, outside environment C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv
+    Can't uninstall 'truststore'. No files were found to uninstall.
+  Attempting uninstall: tenacity
+    Found existing installation: tenacity 8.2.2
+    Not uninstalling tenacity at c:\programdata\anaconda3\lib\site-packages, outside environment C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv
+    Can't uninstall 'tenacity'. No files were found to uninstall.
+  Attempting uninstall: idna
+    Found existing installation: idna 3.4
+    Not uninstalling idna at c:\programdata\anaconda3\lib\site-packages, outside environment C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv
+    Can't uninstall 'idna'. No files were found to uninstall.
+16:24:27 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+  Attempting uninstall: cffi
+    Found existing installation: cffi 1.16.0
+    Not uninstalling cffi at c:\programdata\anaconda3\lib\site-packages, outside environment C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv
+    Can't uninstall 'cffi'. No files were found to uninstall.
+  Attempting uninstall: certifi
+    Found existing installation: certifi 2024.2.2
+    Not uninstalling certifi at c:\programdata\anaconda3\lib\site-packages, outside environment C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv
+    Can't uninstall 'certifi'. No files were found to uninstall.
+16:24:32 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe -c import sys, runpy, urllib.request; import pip._vendor.requests.sessions as rs, pip._vendor.requests.utils as ru; urllib.request.getproxies = lambda: {}; urllib.request.getproxies_registry = lambda: {}; ru.get_environ_proxies = lambda *a, **kw: {}; ru.getproxies = lambda: {}; _orig_init = rs.Session.__init__; rs.Session.__init__ = lambda self, *a, **kw: (_orig_init(self, *a, **kw), setattr(self, 'trust_env', False))[0]; sys.argv = ['pip'] + ['install', '-i', 'https://mirror.nju.edu.cn/pypi/web/simple', 'einops>=0.7.0', 'huggingface_hub>=0.26.0', 'safetensors>=0.4.3', 'yfinance>=0.2.40', 'google-genai>=1.5.0', 'python-pptx>=1.0.2', '--no-warn-script-location']; runpy.run_module('pip', run_name='__main__')
+  Attempting uninstall: anyio
+    Found existing installation: anyio 4.2.0
+    Not uninstalling anyio at c:\programdata\anaconda3\lib\site-packages, outside environment C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv
+    Can't uninstall 'anyio'. No files were found to uninstall.
+Looking in indexes: https://mirror.nju.edu.cn/pypi/web/simple
+Requirement already satisfied: einops>=0.7.0 in .\.venv\Lib\site-packages (0.8.2)
+Requirement already satisfied: huggingface_hub>=0.26.0 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (1.11.0)
+Requirement already satisfied: safetensors>=0.4.3 in .\.venv\Lib\site-packages (0.8.0)
+Requirement already satisfied: yfinance>=0.2.40 in .\.venv\Lib\site-packages (1.8.0)
+Collecting google-genai>=1.5.0
+  Using cached google_genai-3.9.0-py3-none-any.whl.metadata (70 kB)
+Requirement already satisfied: python-pptx>=1.0.2 in .\.venv\Lib\site-packages (1.0.2)
+Requirement already satisfied: filelock>=3.10.0 in .\.venv\Lib\site-packages (from huggingface_hub>=0.26.0) (4.4.1)
+Requirement already satisfied: fsspec>=2023.5.0 in .\.venv\Lib\site-packages (from huggingface_hub>=0.26.0) (2026.9.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.4.3 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from huggingface_hub>=0.26.0) (1.4.3)
+Requirement already satisfied: httpx<1,>=0.23.0 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from huggingface_hub>=0.26.0) (0.28.1)
+Requirement already satisfied: packaging>=20.9 in C:\ProgramData\anaconda3\Lib\site-packages (from huggingface_hub>=0.26.0) (23.1)
+Requirement already satisfied: pyyaml>=5.1 in C:\ProgramData\anaconda3\Lib\site-packages (from huggingface_hub>=0.26.0) (6.0.1)
+Requirement already satisfied: tqdm>=4.42.1 in C:\ProgramData\anaconda3\Lib\site-packages (from huggingface_hub>=0.26.0) (4.65.0)
+Requirement already satisfied: typer in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from huggingface_hub>=0.26.0) (0.24.1)
+Requirement already satisfied: typing-extensions>=4.1.0 in .\.venv\Lib\site-packages (from huggingface_hub>=0.26.0) (4.16.0)
+Requirement already satisfied: anyio in .\.venv\Lib\site-packages (from httpx<1,>=0.23.0->huggingface_hub>=0.26.0) (4.16.0)
+Requirement already satisfied: certifi in .\.venv\Lib\site-packages (from httpx<1,>=0.23.0->huggingface_hub>=0.26.0) (2026.11.20)
+Requirement already satisfied: httpcore==1.* in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from httpx<1,>=0.23.0->huggingface_hub>=0.26.0) (1.0.9)
+Requirement already satisfied: idna in .\.venv\Lib\site-packages (from httpx<1,>=0.23.0->huggingface_hub>=0.26.0) (3.21)
+Requirement already satisfied: h11>=0.16 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from httpcore==1.*->httpx<1,>=0.23.0->huggingface_hub>=0.26.0) (0.16.0)
+Requirement already satisfied: beautifulsoup4>=4.11.1 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (4.12.2)
+Requirement already satisfied: curl_cffi>=0.17 in .\.venv\Lib\site-packages (from yfinance>=0.2.40) (0.17.0)
+Requirement already satisfied: lxml>=4.9.0 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (4.9.3)
+Requirement already satisfied: numpy>=1.16.5 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (1.26.4)
+Requirement already satisfied: pandas>=1.3.0 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (2.1.4)
+Requirement already satisfied: peewee>=3.16.2 in .\.venv\Lib\site-packages (from yfinance>=0.2.40) (4.5.3)
+Requirement already satisfied: platformdirs>=2.0.0 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (3.10.0)
+Requirement already satisfied: protobuf>=3.19.0 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (3.20.3)
+Requirement already satisfied: pytz>=2022.5 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (2023.3.post1)
+Requirement already satisfied: requests>=2.31 in C:\ProgramData\anaconda3\Lib\site-packages (from yfinance>=0.2.40) (2.31.0)
+Requirement already satisfied: websockets>=13.0 in .\.venv\Lib\site-packages (from yfinance>=0.2.40) (17.4)
+Collecting google-auth<3.0.0,>=2.56.0 (from google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0)
+  Using cached google_auth-2.63.4-py3-none-any.whl.metadata (6.0 kB)
+Requirement already satisfied: httpx2<3.0.0,>=2.0.0 in .\.venv\Lib\site-packages (from google-genai>=1.5.0) (2.18.1)
+Requirement already satisfied: pydantic<3.0.0,>=2.12.5 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from google-genai>=1.5.0) (2.13.3)
+Requirement already satisfied: tenacity<9.2.0,>=8.2.3 in .\.venv\Lib\site-packages (from google-genai>=1.5.0) (9.1.4)
+Requirement already satisfied: distro<2,>=1.7.0 in C:\ProgramData\anaconda3\Lib\site-packages (from google-genai>=1.5.0) (1.8.0)
+Requirement already satisfied: sniffio in C:\ProgramData\anaconda3\Lib\site-packages (from google-genai>=1.5.0) (1.3.0)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in C:\ProgramData\anaconda3\Lib\site-packages (from google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0) (0.2.8)
+Requirement already satisfied: cryptography>=38.0.3 in C:\ProgramData\anaconda3\Lib\site-packages (from google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0) (42.0.2)
+Requirement already satisfied: httpcore2==2.18.1 in .\.venv\Lib\site-packages (from httpx2<3.0.0,>=2.0.0->google-genai>=1.5.0) (2.18.1)
+Requirement already satisfied: truststore>=0.10 in .\.venv\Lib\site-packages (from httpx2<3.0.0,>=2.0.0->google-genai>=1.5.0) (0.10.5)
+Requirement already satisfied: annotated-types>=0.6.0 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from pydantic<3.0.0,>=2.12.5->google-genai>=1.5.0) (0.7.0)
+Requirement already satisfied: pydantic-core==2.46.3 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from pydantic<3.0.0,>=2.12.5->google-genai>=1.5.0) (2.46.3)
+Requirement already satisfied: typing-inspection>=0.4.2 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from pydantic<3.0.0,>=2.12.5->google-genai>=1.5.0) (0.4.2)
+Requirement already satisfied: charset-normalizer<4,>=2 in C:\ProgramData\anaconda3\Lib\site-packages (from requests>=2.31->yfinance>=0.2.40) (2.0.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in C:\ProgramData\anaconda3\Lib\site-packages (from requests>=2.31->yfinance>=0.2.40) (2.0.7)
+Requirement already satisfied: Pillow>=3.3.2 in C:\ProgramData\anaconda3\Lib\site-packages (from python-pptx>=1.0.2) (10.2.0)
+Requirement already satisfied: XlsxWriter>=0.5.7 in .\.venv\Lib\site-packages (from python-pptx>=1.0.2) (3.3.5)
+Requirement already satisfied: soupsieve>1.2 in C:\ProgramData\anaconda3\Lib\site-packages (from beautifulsoup4>=4.11.1->yfinance>=0.2.40) (2.5)
+Requirement already satisfied: cffi>=1.12 in .\.venv\Lib\site-packages (from cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0) (2.1.1)
+Requirement already satisfied: pycparser in C:\ProgramData\anaconda3\Lib\site-packages (from cffi>=1.12->cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0) (2.21)
+Requirement already satisfied: python-dateutil>=2.8.2 in C:\ProgramData\anaconda3\Lib\site-packages (from pandas>=1.3.0->yfinance>=0.2.40) (2.8.2)
+Requirement already satisfied: tzdata>=2022.1 in C:\ProgramData\anaconda3\Lib\site-packages (from pandas>=1.3.0->yfinance>=0.2.40) (2023.3)
+Requirement already satisfied: pyasn1<0.5.0,>=0.4.6 in C:\ProgramData\anaconda3\Lib\site-packages (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=1.5.0) (0.4.8)
+Requirement already satisfied: six>=1.5 in C:\ProgramData\anaconda3\Lib\site-packages (from python-dateutil>=2.8.2->pandas>=1.3.0->yfinance>=0.2.40) (1.16.0)
+Requirement already satisfied: colorama in C:\ProgramData\anaconda3\Lib\site-packages (from tqdm>=4.42.1->huggingface_hub>=0.26.0) (0.4.6)
+Requirement already satisfied: click>=8.2.1 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from typer->huggingface_hub>=0.26.0) (8.3.2)
+Requirement already satisfied: shellingham>=1.3.0 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from typer->huggingface_hub>=0.26.0) (1.5.4)
+Requirement already satisfied: rich>=12.3.0 in C:\ProgramData\anaconda3\Lib\site-packages (from typer->huggingface_hub>=0.26.0) (13.3.5)
+Requirement already satisfied: annotated-doc>=0.0.2 in C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages (from typer->huggingface_hub>=0.26.0) (0.0.4)
+Requirement already satisfied: markdown-it-py<3.0.0,>=2.2.0 in C:\ProgramData\anaconda3\Lib\site-packages (from rich>=12.3.0->typer->huggingface_hub>=0.26.0) (2.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in C:\ProgramData\anaconda3\Lib\site-packages (from rich>=12.3.0->typer->huggingface_hub>=0.26.0) (2.15.1)
+Requirement already satisfied: mdurl~=0.1 in C:\ProgramData\anaconda3\Lib\site-packages (from markdown-it-py<3.0.0,>=2.2.0->rich>=12.3.0->typer->huggingface_hub>=0.26.0) (0.1.0)
+Using cached google_genai-3.9.0-py3-none-any.whl (1.5 MB)
+Using cached google_auth-2.63.4-py3-none-any.whl (280 kB)
+Installing collected packages: google-auth, google-genai
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+streamlit 1.30.0 requires tenacity<9,>=8.1.0, but you have tenacity 9.1.4 which is incompatible.
+Successfully installed XlsxWriter-3.3.5 anyio-4.16.0 certifi-2026.11.20 cffi-2.1.1 curl_cffi-0.17.0 einops-0.8.2 google-auth-2.63.4 google-genai-3.9.0 httpcore2-2.18.1 httpx2-2.18.1 idna-3.21 peewee-4.5.3 python-pptx-1.0.2 safetensors-0.8.0 tenacity-9.1.4 truststore-0.10.5 websockets-17.4 yfinance-1.8.0
+Successfully installed google-auth-2.63.4 google-genai-3.9.0
+16:24:43 [INFO] GPU 环境验证通过: ENV_READY: 2.6.0+cu124 NVIDIA GeForce RTX 4060 Ti
+16:24:43 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage1_data_and_sec_pit.py
+16:24:43 [INFO] GPU 环境验证通过: ENV_READY: 2.6.0+cu124 NVIDIA GeForce RTX 4060 Ti
+16:24:43 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage1_data_and_sec_pit.py
+16:24:44 [INFO] 开始从 Yahoo Finance 拉取 20 只美股科技股前复权日 K 线 (2023-10-01 ~ 2026-12-09)...
+16:24:44 [INFO] 开始从 Yahoo Finance 拉取 20 只美股科技股前复权日 K 线 (2023-10-01 ~ 2026-12-09)...
+16:24:44 [INFO] 开始从 Yahoo Finance 拉取 20 只美股科技股前复权日 K 线 (2023-10-01 ~ 2026-12-09)...
+16:24:44 [INFO] 开始从 Yahoo Finance 拉取 20 只美股科技股前复权日 K 线 (2023-10-01 ~ 2026-12-09)...
+16:24:55 [INFO]   [行情就绪] AAPL : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:24:55 [INFO]   [行情就绪] AAPL : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:24:55 [INFO]   [行情就绪] AAPL : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:24:55 [INFO]   [行情就绪] AAPL : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:24:56 [INFO]   [行情就绪] MSFT : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:24:56 [INFO]   [行情就绪] MSFT : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:24:56 [INFO]   [行情就绪] MSFT : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:24:56 [INFO]   [行情就绪] MSFT : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:02 [INFO]   [行情就绪] NVDA : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:02 [INFO]   [行情就绪] NVDA : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:02 [INFO]   [行情就绪] NVDA : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:02 [INFO]   [行情就绪] NVDA : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:08 [INFO]   [行情就绪] GOOGL: 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:08 [INFO]   [行情就绪] GOOGL: 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:08 [INFO]   [行情就绪] GOOGL: 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:08 [INFO]   [行情就绪] GOOGL: 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:13 [INFO]   [行情就绪] AMZN : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:13 [INFO]   [行情就绪] AMZN : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:13 [INFO]   [行情就绪] AMZN : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:13 [INFO]   [行情就绪] AMZN : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:19 [INFO]   [行情就绪] META : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:19 [INFO]   [行情就绪] META : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:19 [INFO]   [行情就绪] META : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:19 [INFO]   [行情就绪] META : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:20 [INFO]   [行情就绪] AVGO : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:20 [INFO]   [行情就绪] AVGO : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:20 [INFO]   [行情就绪] AVGO : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:20 [INFO]   [行情就绪] AVGO : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:21 [INFO]   [行情就绪] TSLA : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:21 [INFO]   [行情就绪] TSLA : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:21 [INFO]   [行情就绪] TSLA : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:21 [INFO]   [行情就绪] TSLA : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:26 [INFO]   [行情就绪] AMD  : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:26 [INFO]   [行情就绪] AMD  : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:26 [INFO]   [行情就绪] AMD  : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:26 [INFO]   [行情就绪] AMD  : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:32 [INFO]   [行情就绪] CRM  : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:32 [INFO]   [行情就绪] CRM  : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:32 [INFO]   [行情就绪] CRM  : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:32 [INFO]   [行情就绪] CRM  : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:38 [INFO]   [行情就绪] ORCL : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:38 [INFO]   [行情就绪] ORCL : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:38 [INFO]   [行情就绪] ORCL : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:38 [INFO]   [行情就绪] ORCL : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:44 [INFO]   [行情就绪] ADBE : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:44 [INFO]   [行情就绪] ADBE : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:44 [INFO]   [行情就绪] ADBE : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:44 [INFO]   [行情就绪] ADBE : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:49 [INFO]   [行情就绪] QCOM : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:49 [INFO]   [行情就绪] QCOM : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:49 [INFO]   [行情就绪] QCOM : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:49 [INFO]   [行情就绪] QCOM : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:51 [INFO]   [行情就绪] INTC : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:51 [INFO]   [行情就绪] INTC : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:51 [INFO]   [行情就绪] INTC : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:51 [INFO]   [行情就绪] INTC : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:54 [INFO]   [行情就绪] AMAT : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:54 [INFO]   [行情就绪] AMAT : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:55 [INFO]   [行情就绪] AMAT : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:55 [INFO]   [行情就绪] AMAT : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:56 [INFO]   [行情就绪] MU   : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:56 [INFO]   [行情就绪] MU   : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:59 [INFO]   [行情就绪] MU   : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:25:59 [INFO]   [行情就绪] MU   : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:00 [INFO]   [行情就绪] NOW  : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:00 [INFO]   [行情就绪] NOW  : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:00 [INFO]   [行情就绪] NOW  : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:00 [INFO]   [行情就绪] NOW  : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:01 [INFO]   [行情就绪] PANW : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:01 [INFO]   [行情就绪] PANW : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:01 [INFO]   [行情就绪] PANW : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:01 [INFO]   [行情就绪] PANW : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:03 [INFO]   [行情就绪] SNPS : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:03 [INFO]   [行情就绪] SNPS : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:05 [INFO]   [行情就绪] ANET : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:05 [INFO]   [行情就绪] ANET : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:05 [INFO]   [行情就绪] SNPS : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:05 [INFO]   [行情就绪] SNPS : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:05 [INFO] 20 只美股科技股原始日频行情已落盘: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\data\raw\us_tech20_ohlcv_raw.parquet (16,000 行)
+16:26:05 [INFO] 20 只美股科技股原始日频行情已落盘: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\data\raw\us_tech20_ohlcv_raw.parquet (16,000 行)
+16:26:08 [INFO]   [行情就绪] ANET : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:08 [INFO]   [行情就绪] ANET : 800 根 K 线 (2023-10-02 ~ 2026-12-08)
+16:26:08 [INFO] 20 只美股科技股原始日频行情已落盘: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\data\raw\us_tech20_ohlcv_raw.parquet (16,000 行)
+16:26:08 [INFO] 20 只美股科技股原始日频行情已落盘: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\data\raw\us_tech20_ohlcv_raw.parquet (16,000 行)
+16:28:36 [INFO] SEC EDGAR 季度营收按披露日台账覆盖率: 20/20
+16:28:36 [INFO] SEC EDGAR 季度营收按披露日台账覆盖率: 20/20
+16:28:36 [INFO] SEC EDGAR 季度营收按披露日台账覆盖率: 20/20
+16:28:36 [INFO] SEC EDGAR 季度营收按披露日台账覆盖率: 20/20
+16:29:27 [INFO] 阶段 1 完成：共生成 5,940 条防穿越简报，匿名泄露违规数 = 0。
+16:29:27 [INFO] 阶段 1 完成：共生成 5,940 条防穿越简报，匿名泄露违规数 = 0。
+16:29:27 [INFO] 阶段 1 完成：共生成 5,940 条防穿越简报，匿名泄露违规数 = 0。
+16:29:27 [INFO] 阶段 1 完成：共生成 5,940 条防穿越简报，匿名泄露违规数 = 0。
+16:29:27 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage2_kronos_finetune_mc32.py
+16:29:30 [INFO] 阶段 2 启动 | 运行设备: cuda:0 (NVIDIA GeForce RTX 4060 Ti) | 混合精度: torch.bfloat16
+16:29:30 [INFO] 阶段 2 启动 | 运行设备: cuda:0 (NVIDIA GeForce RTX 4060 Ti) | 混合精度: torch.bfloat16
+16:29:30 [INFO] 阶段 2 启动 | 运行设备: cuda:0 (NVIDIA GeForce RTX 4060 Ti) | 混合精度: torch.bfloat16
+16:29:30 [INFO] 阶段 2 启动 | 运行设备: cuda:0 (NVIDIA GeForce RTX 4060 Ti) | 混合精度: torch.bfloat16
+16:29:30 [INFO]   数据集 [TRAIN]: 6,200 个窗口, 形状 (6200, 125, 6)
+16:29:30 [INFO]   数据集 [TRAIN]: 6,200 个窗口, 形状 (6200, 125, 6)
+16:29:30 [INFO]   数据集 [VAL  ]: 2,420 个窗口, 形状 (2420, 125, 6)
+16:29:30 [INFO]   数据集 [TEST ]: 3,280 个窗口, 形状 (3280, 125, 6)
+16:29:30 [INFO]   数据集 [TEST ]: 3,280 个窗口, 形状 (3280, 125, 6)
+16:29:30 [INFO]   数据集 [TRAIN]: 6,200 个窗口, 形状 (6200, 125, 6)
+16:29:30 [INFO]   数据集 [TRAIN]: 6,200 个窗口, 形状 (6200, 125, 6)
+16:29:30 [INFO]   数据集 [VAL  ]: 2,420 个窗口, 形状 (2420, 125, 6)
+16:29:30 [INFO]   数据集 [VAL  ]: 2,420 个窗口, 形状 (2420, 125, 6)
+16:29:30 [INFO]   数据集 [TEST ]: 3,280 个窗口, 形状 (3280, 125, 6)
+16:29:30 [INFO]   数据集 [TEST ]: 3,280 个窗口, 形状 (3280, 125, 6)
+C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages\huggingface_hub\file_download.py:138: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Administrator\.cache\huggingface\hub\models--NeoQuasar--Kronos-Tokenizer-base. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+You have used a large amount of egress over the last 30 days. To protect our platform health, once you reach your account's max quota, your downloads will be throttled or blocked. If you regularly need more, you may consider upgrading your current user or organization plan to benefit from higher allowances.
+You have used a large amount of egress over the last 30 days. To protect our platform health, once you reach your account's max quota, your downloads will be throttled or blocked. If you regularly need more, you may consider upgrading your current user or organization plan to benefit from higher allowances.
+C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages\huggingface_hub\file_download.py:138: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Administrator\.cache\huggingface\hub\models--NeoQuasar--Kronos-small. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+16:33:43 [INFO] [阶段 2.1] 预训练 Tokenizer 初始验证损失: -0.019351
+16:33:43 [INFO] [阶段 2.1] 预训练 Tokenizer 初始验证损失: -0.019351
+16:33:44 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+16:33:48 [INFO] 检测到本地 GPU 虚拟环境已完整就绪 -> ENV_READY: 2.6.0+cu124 NVIDIA GeForce RTX 4060 Ti
+16:33:48 [INFO] 检测到阶段 1 产物已存在，直接复用缓存。
+16:33:48 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage2_kronos_finetune_mc32.py
+16:33:50 [INFO] 阶段 2 启动 | 运行设备: cuda:0 (NVIDIA GeForce RTX 4060 Ti) | 混合精度: torch.bfloat16
+16:33:50 [INFO] 阶段 2 启动 | 运行设备: cuda:0 (NVIDIA GeForce RTX 4060 Ti) | 混合精度: torch.bfloat16
+16:33:51 [INFO]   数据集 [TRAIN]: 6,200 个窗口, 形状 (6200, 125, 6)
+16:33:51 [INFO]   数据集 [TRAIN]: 6,200 个窗口, 形状 (6200, 125, 6)
+16:33:51 [INFO]   数据集 [VAL  ]: 2,420 个窗口, 形状 (2420, 125, 6)
+16:33:51 [INFO]   数据集 [VAL  ]: 2,420 个窗口, 形状 (2420, 125, 6)
+16:33:51 [INFO]   数据集 [TEST ]: 3,280 个窗口, 形状 (3280, 125, 6)
+16:33:51 [INFO]   数据集 [TEST ]: 3,280 个窗口, 形状 (3280, 125, 6)
+16:33:52 [INFO] [Tokenizer 微调 Epoch 1/3] Train=-0.020166 | Val=-0.021521
+16:33:52 [INFO] [Tokenizer 微调 Epoch 1/3] Train=-0.020166 | Val=-0.021521
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage2_kronos_finetune_mc32.py", line 762, in <module>
+    run_stage2()
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage2_kronos_finetune_mc32.py", line 462, in run_stage2
+    local_tok_dir = fetch_hf_mirror_repo(cfg["pretrained_tokenizer"], stage_id="stage2", base_pct=7)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\common.py", line 132, in fetch_hf_mirror_repo
+    with opener.open(f"{base_url}/config.json", timeout=20) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\urllib\request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\urllib\request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\urllib\request.py", line 557, in error
+    result = self._call_chain(*args)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\urllib\request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\urllib\request.py", line 749, in http_error_302
+    return self.parent.open(new, timeout=req.timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\urllib\request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\urllib\request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\urllib\request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\urllib\request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\urllib\request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden
+16:33:53 [ERROR] 流水线运行遇到异常: 子进程退出码非零 (1): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage2_kronos_finetune_mc32.py
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 239, in main
+    run_streamed([str(VENV_PYTHON), str(PROJECT_ROOT / "src" / "stage2_kronos_finetune_mc32.py")], logger)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 56, in run_streamed
+    raise RuntimeError(f"子进程退出码非零 ({ret}): {' '.join(str(x) for x in cmd)}")
+RuntimeError: 子进程退出码非零 (1): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage2_kronos_finetune_mc32.py
+16:34:00 [INFO] [Tokenizer 微调 Epoch 2/3] Train=-0.021308 | Val=-0.021979
+16:34:00 [INFO] [Tokenizer 微调 Epoch 2/3] Train=-0.021308 | Val=-0.021979
+16:34:09 [INFO] [Tokenizer 微调 Epoch 3/3] Train=-0.021533 | Val=-0.022029
+16:34:09 [INFO] [Tokenizer 微调 Epoch 3/3] Train=-0.021533 | Val=-0.022029
+Loading weights from local directory
+16:34:11 [INFO] [阶段 2.2] 预训练 Kronos-small 初始验证集未来 5 步交叉熵损失: 3.02550
+16:34:11 [INFO] [阶段 2.2] 预训练 Kronos-small 初始验证集未来 5 步交叉熵损失: 3.02550
+16:34:18 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+16:34:21 [INFO] 检测到本地 GPU 虚拟环境已完整就绪 -> ENV_READY: 2.6.0+cu124 NVIDIA GeForce RTX 4060 Ti
+16:34:21 [INFO] 检测到阶段 1 产物已存在，直接复用缓存。
+16:34:21 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage2_kronos_finetune_mc32.py
+16:34:24 [INFO] 阶段 2 启动 | 运行设备: cuda:0 (NVIDIA GeForce RTX 4060 Ti) | 混合精度: torch.bfloat16
+16:34:24 [INFO] 阶段 2 启动 | 运行设备: cuda:0 (NVIDIA GeForce RTX 4060 Ti) | 混合精度: torch.bfloat16
+16:34:24 [INFO]   数据集 [TRAIN]: 6,200 个窗口, 形状 (6200, 125, 6)
+16:34:24 [INFO]   数据集 [VAL  ]: 2,420 个窗口, 形状 (2420, 125, 6)
+16:34:24 [INFO]   数据集 [VAL  ]: 2,420 个窗口, 形状 (2420, 125, 6)
+16:34:24 [INFO]   数据集 [TEST ]: 3,280 个窗口, 形状 (3280, 125, 6)
+16:34:24 [INFO]   数据集 [TEST ]: 3,280 个窗口, 形状 (3280, 125, 6)
+16:34:27 [INFO] [Kronos-small 微调 Epoch 1/8] Train=3.03048 | Val Horizon=2.95120 (16.0s)
+16:34:27 [INFO] [Kronos-small 微调 Epoch 1/8] Train=3.03048 | Val Horizon=2.95120 (16.0s)
+16:34:44 [INFO] [Kronos-small 微调 Epoch 2/8] Train=2.92224 | Val Horizon=2.89680 (16.9s)
+16:34:44 [INFO] [Kronos-small 微调 Epoch 2/8] Train=2.92224 | Val Horizon=2.89680 (16.9s)
+Loading weights from local directory
+Loading weights from local directory
+Loading weights from local directory
+16:34:53 [INFO] [阶段 2.1] 预训练 Tokenizer 初始验证损失: -0.019351
+16:34:53 [INFO] [阶段 2.1] 预训练 Tokenizer 初始验证损失: -0.019351
+16:35:10 [INFO] [Kronos-small 微调 Epoch 3/8] Train=2.74439 | Val Horizon=2.68664 (25.2s)
+16:35:10 [INFO] [Kronos-small 微调 Epoch 3/8] Train=2.74439 | Val Horizon=2.68664 (25.2s)
+16:35:12 [INFO] [Tokenizer 微调 Epoch 1/3] Train=-0.020168 | Val=-0.021542
+16:35:12 [INFO] [Tokenizer 微调 Epoch 1/3] Train=-0.020168 | Val=-0.021542
+16:35:32 [INFO] [Kronos-small 微调 Epoch 4/8] Train=2.50909 | Val Horizon=2.55576 (22.0s)
+16:35:32 [INFO] [Kronos-small 微调 Epoch 4/8] Train=2.50909 | Val Horizon=2.55576 (22.0s)
+16:35:49 [INFO] [Kronos-small 微调 Epoch 5/8] Train=2.39462 | Val Horizon=2.50733 (17.4s)
+16:35:49 [INFO] [Kronos-small 微调 Epoch 5/8] Train=2.39462 | Val Horizon=2.50733 (17.4s)
+16:36:06 [INFO] [Kronos-small 微调 Epoch 6/8] Train=2.34040 | Val Horizon=2.48783 (16.7s)
+16:36:06 [INFO] [Kronos-small 微调 Epoch 6/8] Train=2.34040 | Val Horizon=2.48783 (16.7s)
+16:36:23 [INFO] [Kronos-small 微调 Epoch 7/8] Train=2.31814 | Val Horizon=2.48289 (16.5s)
+16:36:23 [INFO] [Kronos-small 微调 Epoch 7/8] Train=2.31814 | Val Horizon=2.48289 (16.5s)
+16:36:39 [INFO] [Kronos-small 微调 Epoch 8/8] Train=2.30702 | Val Horizon=2.48073 (16.0s)
+16:36:39 [INFO] [Kronos-small 微调 Epoch 8/8] Train=2.30702 | Val Horizon=2.48073 (16.0s)
+Loading weights from local directory
+16:36:39 [INFO] 开始在验证集与 2026 样本外盲测集上执行 32 路径蒙特卡洛采样...
+16:36:39 [INFO] 开始在验证集与 2026 样本外盲测集上执行 32 路径蒙特卡洛采样...
+16:44:35 [INFO] 已从本地缓存读取 20 只科技股日 K 线: 16,000 条记录
+16:44:37 [INFO] SEC EDGAR 季度营收按披露日台账覆盖率: 20/20
+16:45:27 [INFO] 阶段 1 完成：共生成 5,940 条防穿越简报，匿名泄露违规数 = 0。
+OMP: Error #15: Initializing libiomp5md.dll, but found libiomp5md.dll already initialized.
+OMP: Hint This means that multiple copies of the OpenMP runtime have been linked into the program. That is dangerous, since it can degrade performance or cause incorrect results. The best thing to do is to ensure that only a single OpenMP runtime is linked into the process, e.g. by avoiding static linking of the OpenMP runtime in any library. As an unsafe, unsupported, undocumented workaround you can set the environment variable KMP_DUPLICATE_LIB_OK=TRUE to allow the program to continue to execute, but that may cause crashes or silently produce incorrect results. For more information, please see http://www.intel.com/software/products/support/.
+16:53:54 [ERROR] 流水线运行遇到异常: 子进程退出码非零 (3): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage2_kronos_finetune_mc32.py
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 239, in main
+    run_streamed([str(VENV_PYTHON), str(PROJECT_ROOT / "src" / "stage2_kronos_finetune_mc32.py")], logger)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 56, in run_streamed
+    raise RuntimeError(f"子进程退出码非零 ({ret}): {' '.join(str(x) for x in cmd)}")
+RuntimeError: 子进程退出码非零 (3): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage2_kronos_finetune_mc32.py
+16:57:47 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+16:57:51 [INFO] 检测到本地 GPU 虚拟环境已完整就绪 -> ENV_READY: 2.6.0+cu124 NVIDIA GeForce RTX 4060 Ti
+16:57:51 [INFO] 检测到阶段 1 产物已存在，直接复用缓存。
+16:57:51 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage2_kronos_finetune_mc32.py
+16:57:54 [INFO] 阶段 2 启动 | 运行设备: cuda:0 (NVIDIA GeForce RTX 4060 Ti) | 混合精度: torch.bfloat16
+16:57:54 [INFO] 阶段 2 启动 | 运行设备: cuda:0 (NVIDIA GeForce RTX 4060 Ti) | 混合精度: torch.bfloat16
+16:57:54 [INFO]   数据集 [TRAIN]: 6,200 个窗口, 形状 (6200, 125, 6)
+16:57:54 [INFO]   数据集 [VAL  ]: 2,420 个窗口, 形状 (2420, 125, 6)
+16:57:54 [INFO]   数据集 [VAL  ]: 2,420 个窗口, 形状 (2420, 125, 6)
+16:57:54 [INFO]   数据集 [TEST ]: 3,280 个窗口, 形状 (3280, 125, 6)
+16:57:54 [INFO]   数据集 [TEST ]: 3,280 个窗口, 形状 (3280, 125, 6)
+Loading weights from local directory
+16:57:55 [INFO] 检测到微调权重与 32 路径蒙特卡洛信号表已完整落盘，直接复用进入对照评估与绘图...
+16:57:55 [INFO] 检测到微调权重与 32 路径蒙特卡洛信号表已完整落盘，直接复用进入对照评估与绘图...
+Loading weights from local directory
+16:59:52 [INFO] 阶段 2 完成！微调后盲测 RankIC = 0.0047 (未微调 0.0085)，风险调整 Sharpe = 0.87
+16:59:52 [INFO] 阶段 2 完成！微调后盲测 RankIC = 0.0047 (未微调 0.0085)，风险调整 Sharpe = 0.87
+16:59:53 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage3_scaling_and_calibration.py
+17:00:25 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+17:00:29 [INFO] 检测到本地 GPU 虚拟环境已完整就绪 -> ENV_READY: 2.6.0+cu124 NVIDIA GeForce RTX 4060 Ti
+17:00:29 [INFO] 检测到阶段 1 产物已存在，直接复用缓存。
+17:00:29 [INFO] 检测到阶段 2 产物已存在，直接复用缓存。
+17:00:29 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage3_scaling_and_calibration.py
+Loading weights from local directory
+Loading weights from local directory
+Loading weights from local directory
+Loading weights from local directory
+Loading weights from local directory
+Loading weights from local directory
+17:03:19 [INFO] [Kronos-base 102.3M 微调 Epoch 1/4] Val Horizon Loss=2.95195 (Best=3.09636)
+17:03:19 [INFO] [Kronos-base 102.3M 微调 Epoch 1/4] Val Horizon Loss=2.95195 (Best=3.09636)
+17:03:57 [INFO] [Kronos-base 102.3M 微调 Epoch 1/4] Val Horizon Loss=2.95275 (Best=3.09636)
+17:03:57 [INFO] [Kronos-base 102.3M 微调 Epoch 1/4] Val Horizon Loss=2.95275 (Best=3.09636)
+17:06:03 [INFO] [Kronos-base 102.3M 微调 Epoch 2/4] Val Horizon Loss=2.89408 (Best=2.95195)
+17:06:03 [INFO] [Kronos-base 102.3M 微调 Epoch 2/4] Val Horizon Loss=2.89408 (Best=2.95195)
+17:06:42 [INFO] [Kronos-base 102.3M 微调 Epoch 2/4] Val Horizon Loss=2.89123 (Best=2.95275)
+17:06:42 [INFO] [Kronos-base 102.3M 微调 Epoch 2/4] Val Horizon Loss=2.89123 (Best=2.95275)
+17:08:49 [INFO] [Kronos-base 102.3M 微调 Epoch 3/4] Val Horizon Loss=2.98491 (Best=2.89408)
+17:08:49 [INFO] [Kronos-base 102.3M 微调 Epoch 3/4] Val Horizon Loss=2.98491 (Best=2.89408)
+17:09:29 [INFO] [Kronos-base 102.3M 微调 Epoch 3/4] Val Horizon Loss=3.01385 (Best=2.89123)
+17:09:29 [INFO] [Kronos-base 102.3M 微调 Epoch 3/4] Val Horizon Loss=3.01385 (Best=2.89123)
+17:11:33 [INFO] [Kronos-base 102.3M 微调 Epoch 4/4] Val Horizon Loss=3.13967 (Best=2.89408)
+17:11:33 [INFO] [Kronos-base 102.3M 微调 Epoch 4/4] Val Horizon Loss=3.13967 (Best=2.89408)
+Loading weights from local directory
+Loading weights from local directory
+17:11:58 [INFO]   [规模对比] Kronos-mini (4.1M 未微调): RankIC=-0.0364, 耗时=36.3ms, Brier=0.3440
+17:11:58 [INFO]   [规模对比] Kronos-mini (4.1M 未微调): RankIC=-0.0364, 耗时=36.3ms, Brier=0.3440
+Loading weights from local directory
+17:12:24 [INFO] [Kronos-base 102.3M 微调 Epoch 4/4] Val Horizon Loss=3.17557 (Best=2.89123)
+17:12:24 [INFO] [Kronos-base 102.3M 微调 Epoch 4/4] Val Horizon Loss=3.17557 (Best=2.89123)
+Loading weights from local directory
+Loading weights from local directory
+17:12:55 [INFO]   [规模对比] Kronos-mini (4.1M 未微调): RankIC=-0.0383, 耗时=46.2ms, Brier=0.3344
+17:12:55 [INFO]   [规模对比] Kronos-mini (4.1M 未微调): RankIC=-0.0383, 耗时=46.2ms, Brier=0.3344
+Loading weights from local directory
+17:13:17 [INFO]   [规模对比] Kronos-small (24.7M 未微调): RankIC=0.0251, 耗时=119.4ms, Brier=0.3122
+17:13:17 [INFO]   [规模对比] Kronos-small (24.7M 未微调): RankIC=0.0251, 耗时=119.4ms, Brier=0.3122
+Loading weights from local directory
+17:14:31 [INFO]   [规模对比] Kronos-small (24.7M 未微调): RankIC=-0.0099, 耗时=143.7ms, Brier=0.3093
+17:14:31 [INFO]   [规模对比] Kronos-small (24.7M 未微调): RankIC=-0.0099, 耗时=143.7ms, Brier=0.3093
+Loading weights from local directory
+17:14:52 [INFO]   [规模对比] Kronos-small-FT (24.7M 微调): RankIC=0.0149, 耗时=142.0ms, Brier=0.3579
+17:14:52 [INFO]   [规模对比] Kronos-small-FT (24.7M 微调): RankIC=0.0149, 耗时=142.0ms, Brier=0.3579
+Loading weights from local directory
+17:16:04 [INFO]   [规模对比] Kronos-small-FT (24.7M 微调): RankIC=-0.0464, 耗时=139.0ms, Brier=0.3670
+17:16:04 [INFO]   [规模对比] Kronos-small-FT (24.7M 微调): RankIC=-0.0464, 耗时=139.0ms, Brier=0.3670
+Loading weights from local directory
+17:21:22 [INFO]   [规模对比] Kronos-base (102.3M 未微调): RankIC=0.0009, 耗时=588.9ms, Brier=0.3409
+17:21:22 [INFO]   [规模对比] Kronos-base (102.3M 未微调): RankIC=0.0009, 耗时=588.9ms, Brier=0.3409
+Loading weights from local directory
+17:22:36 [INFO]   [规模对比] Kronos-base (102.3M 未微调): RankIC=0.0307, 耗时=591.6ms, Brier=0.3359
+17:22:36 [INFO]   [规模对比] Kronos-base (102.3M 未微调): RankIC=0.0307, 耗时=591.6ms, Brier=0.3359
+Loading weights from local directory
+17:27:54 [INFO]   [规模对比] Kronos-base-FT (102.3M 微调): RankIC=0.0858, 耗时=591.5ms, Brier=0.3501
+17:27:54 [INFO]   [规模对比] Kronos-base-FT (102.3M 微调): RankIC=0.0858, 耗时=591.5ms, Brier=0.3501
+17:27:55 [INFO] 阶段 3 完成！32 路径胜率预期校准误差 ECE = 0.3009, Brier = 0.3550
+17:27:55 [INFO] 阶段 3 完成！32 路径胜率预期校准误差 ECE = 0.3009, Brier = 0.3550
+17:27:56 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py
+17:28:01 [WARNING] 获取模型列表返回异常，尝试默认模型名称: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}
+17:28:01 [WARNING] 获取模型列表返回异常，尝试默认模型名称: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py", line 775, in <module>
+    run_stage4(wait_for_key=True)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py", line 298, in run_stage4
+    flash_model, pro_model = resolve_gemini_models(client, logger)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py", line 91, in resolve_gemini_models
+    resp_f = client.models.generate_content(model=chosen_flash, contents="Reply OK")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\errors.py", line 216, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}
+17:28:01 [ERROR] 流水线运行遇到异常: 子进程退出码非零 (1): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 255, in main
+    run_streamed([str(VENV_PYTHON), str(PROJECT_ROOT / "src" / "stage4_gemini_debate_and_backtest.py")], logger)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 58, in run_streamed
+    raise RuntimeError(f"子进程退出码非零 ({ret}): {' '.join(str(x) for x in cmd)}")
+RuntimeError: 子进程退出码非零 (1): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py
+17:28:31 [INFO]   [规模对比] Kronos-base-FT (102.3M 微调): RankIC=0.0535, 耗时=535.5ms, Brier=0.3489
+17:28:31 [INFO]   [规模对比] Kronos-base-FT (102.3M 微调): RankIC=0.0535, 耗时=535.5ms, Brier=0.3489
+17:28:32 [INFO] 阶段 3 完成！32 路径胜率预期校准误差 ECE = 0.3009, Brier = 0.3550
+17:28:32 [INFO] 阶段 3 完成！32 路径胜率预期校准误差 ECE = 0.3009, Brier = 0.3550
+17:28:33 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py
+17:28:35 [WARNING] 获取模型列表返回异常，尝试默认模型名称: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}
+17:28:35 [WARNING] 获取模型列表返回异常，尝试默认模型名称: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py", line 775, in <module>
+    run_stage4(wait_for_key=True)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py", line 298, in run_stage4
+    flash_model, pro_model = resolve_gemini_models(client, logger)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py", line 91, in resolve_gemini_models
+    resp_f = client.models.generate_content(model=chosen_flash, contents="Reply OK")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\errors.py", line 216, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}
+17:28:36 [ERROR] 流水线运行遇到异常: 子进程退出码非零 (1): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 255, in main
+    run_streamed([str(VENV_PYTHON), str(PROJECT_ROOT / "src" / "stage4_gemini_debate_and_backtest.py")], logger)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 58, in run_streamed
+    raise RuntimeError(f"子进程退出码非零 ({ret}): {' '.join(str(x) for x in cmd)}")
+RuntimeError: 子进程退出码非零 (1): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py
+17:35:41 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+17:35:45 [INFO] 检测到本地 GPU 虚拟环境已完整就绪 -> ENV_READY: 2.6.0+cu124 NVIDIA GeForce RTX 4060 Ti
+17:35:45 [INFO] 检测到阶段 1 产物已存在，直接复用缓存。
+17:35:45 [INFO] 检测到阶段 2 产物已存在，直接复用缓存。
+17:35:45 [INFO] 检测到阶段 3 产物已存在，直接复用缓存。
+17:35:45 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py", line 803, in <module>
+    run_stage4(wait_for_key=True)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py", line 326, in run_stage4
+    client, flash_model, pro_model = wait_for_validated_gemini_client(logger, wait_forever=wait_for_key)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py", line 66, in wait_for_validated_gemini_client
+    flash_m, pro_m = resolve_gemini_models(client, logger)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py", line 122, in resolve_gemini_models
+    resp_f = client.models.generate_content(model=chosen_flash, contents="Reply OK")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\models.py", line 6213, in generate_content
+    response = self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\models.py", line 6054, in _generate_content_with_continuation
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\models.py", line 4582, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\_api_client.py", line 2387, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\_api_client.py", line 2163, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\ProgramData\anaconda3\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\_api_client.py", line 2140, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\errors.py", line 187, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Lib\site-packages\google\genai\errors.py", line 216, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}
+17:38:42 [ERROR] 流水线运行遇到异常: 子进程退出码非零 (1): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 255, in main
+    run_streamed([str(VENV_PYTHON), str(PROJECT_ROOT / "src" / "stage4_gemini_debate_and_backtest.py")], logger)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 58, in run_streamed
+    raise RuntimeError(f"子进程退出码非零 ({ret}): {' '.join(str(x) for x in cmd)}")
+RuntimeError: 子进程退出码非零 (1): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py
+17:47:53 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+17:47:57 [INFO] 检测到本地 GPU 虚拟环境已完整就绪 -> ENV_READY: 2.6.0+cu124 NVIDIA GeForce RTX 4060 Ti
+17:47:57 [INFO] 检测到阶段 1 产物已存在，直接复用缓存。
+17:47:57 [INFO] 检测到阶段 2 产物已存在，直接复用缓存。
+17:47:57 [INFO] 检测到阶段 3 产物已存在，直接复用缓存。
+17:47:57 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py
+17:48:00 [INFO] [模型实测连通] gemini-3.5-flash-lite -> OK
+17:48:00 [INFO] [模型实测连通] gemini-3.5-flash-lite -> OK
+17:48:02 [INFO] [模型实测连通] gemini-3.8-flash -> OK
+17:48:02 [INFO] 最终选定分级模型 | 轻量快速通道: gemini-3.5-flash-lite | 深度多空辩论通道: gemini-3.8-flash
+17:48:02 [INFO] 最终选定分级模型 | 轻量快速通道: gemini-3.5-flash-lite | 深度多空辩论通道: gemini-3.8-flash
+17:48:02 [INFO] 样本外盲测周频调仓面板: 33 个调仓周 x 20 只标的 = 660 个决策点
+17:48:02 [INFO] 样本外盲测周频调仓面板: 33 个调仓周 x 20 只标的 = 660 个决策点
+17:48:02 [INFO] 1/4 运行融合策略 M2 (匿名盲测 + 32路径概率分布 + 分歧触发多空辩论)...
+17:48:02 [INFO] 1/4 运行融合策略 M2 (匿名盲测 + 32路径概率分布 + 分歧触发多空辩论)...
+17:55:53 [INFO] 已从 SEC 官方主表精确匹配 50/50 家跨行业上市公司 CIK。
+19:00:08 [INFO] 2/4 运行原版多智能体基线 B3 (无 Kronos 概率预测)...
+19:00:08 [INFO] 2/4 运行原版多智能体基线 B3 (无 Kronos 概率预测)...
+19:01:43 [INFO] 3/4 运行简单点预测拼接基线 M1 (仅拼接均值预测，无路径分布与多空辩论)...
+19:01:43 [INFO] 3/4 运行简单点预测拼接基线 M1 (仅拼接均值预测，无路径分布与多空辩论)...
+19:03:14 [INFO] 4/4 运行实名 vs 匿名大模型品牌记忆偏见实验 (80 个配对样本)...
+19:03:14 [INFO] 4/4 运行实名 vs 匿名大模型品牌记忆偏见实验 (80 个配对样本)...
+19:15:15 [INFO] ========== 全自动实验流水线启动 (网络代理: http://127.0.0.1:7897) ==========
+19:15:18 [INFO] 检测到本地 GPU 虚拟环境已完整就绪 -> ENV_READY: 2.6.0+cu124 NVIDIA GeForce RTX 4060 Ti
+19:15:18 [INFO] 检测到阶段 1 产物已存在，直接复用缓存。
+19:15:18 [INFO] 检测到阶段 2 产物已存在，直接复用缓存。
+19:15:18 [INFO] 检测到阶段 3 产物已存在，直接复用缓存。
+19:15:18 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4_gemini_debate_and_backtest.py
+19:15:22 [INFO] [模型实测连通] gemini-3.5-flash-lite -> OK
+19:15:22 [INFO] [模型实测连通] gemini-3.5-flash-lite -> OK
+19:15:23 [INFO] [模型实测连通] gemini-3.5-flash -> OK
+19:15:23 [INFO] [模型实测连通] gemini-3.5-flash -> OK
+19:15:23 [INFO] 最终选定分级模型 | 轻量快速通道: gemini-3.5-flash-lite | 深度多空辩论通道: gemini-3.5-flash
+19:15:23 [INFO] 最终选定分级模型 | 轻量快速通道: gemini-3.5-flash-lite | 深度多空辩论通道: gemini-3.5-flash
+19:15:23 [INFO] 样本外盲测周频调仓面板: 33 个调仓周 x 20 只标的 = 660 个决策点
+19:15:23 [INFO] 样本外盲测周频调仓面板: 33 个调仓周 x 20 只标的 = 660 个决策点
+19:15:23 [INFO] 1/4 运行融合策略 M2 (匿名盲测 + 32路径概率分布 + 分歧触发多空辩论)...
+19:15:23 [INFO] 1/4 运行融合策略 M2 (匿名盲测 + 32路径概率分布 + 分歧触发多空辩论)...
+19:15:23 [INFO] 2/4 运行原版多智能体基线 B3 (无 Kronos 概率预测)...
+19:15:23 [INFO] 2/4 运行原版多智能体基线 B3 (无 Kronos 概率预测)...
+19:15:23 [INFO] 3/4 运行简单点预测拼接基线 M1 (仅拼接均值预测，无路径分布与多空辩论)...
+19:15:23 [INFO] 3/4 运行简单点预测拼接基线 M1 (仅拼接均值预测，无路径分布与多空辩论)...
+19:15:23 [INFO] 4/4 运行实名 vs 匿名大模型品牌记忆偏见实验 (80 个配对样本)...
+19:15:23 [INFO] 4/4 运行实名 vs 匿名大模型品牌记忆偏见实验 (80 个配对样本)...
+19:15:53 [INFO] 阶段 4 完成！融合策略(M2) 累计收益=+15.34%, Sharpe=0.77, 最大回撤=-17.56%, API 调用节省=29.7%
+19:15:53 [INFO] 阶段 4 完成！融合策略(M2) 累计收益=+15.34%, Sharpe=0.77, 最大回撤=-17.56%, API 调用节省=29.7%
+19:15:53 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage4b_multisector_expansion.py
+19:15:54 [INFO] 已从 SEC 官方主表精确匹配 50/50 家跨行业上市公司 CIK。
+19:15:54 [INFO] 已从 SEC 官方主表精确匹配 50/50 家跨行业上市公司 CIK。
+19:15:54 [INFO] 全市场 50 股池：复用已有 9 股，增量拉取 41 只跨行业蓝筹股日 K 线...
+19:15:54 [INFO] 全市场 50 股池：复用已有 9 股，增量拉取 41 只跨行业蓝筹股日 K 线...
+19:16:52 [INFO] 10 大行业 50 股日频行情已保存: 40,000 根 K 线
+19:16:52 [INFO] 10 大行业 50 股日频行情已保存: 40,000 根 K 线
+19:18:49 [INFO] 10 大行业 50 股 SEC 季度营收按披露日覆盖率: 50/50
+19:18:49 [INFO] 10 大行业 50 股 SEC 季度营收按披露日覆盖率: 50/50
+19:19:35 [INFO] 全市场 50 股滑动窗口: Train=15,500, Val=6,050, Test=8,200
+19:19:35 [INFO] 全市场 50 股滑动窗口: Train=15,500, Val=6,050, Test=8,200
+Loading weights from local directory
+Loading weights from local directory
+19:20:20 [INFO] [全行业50股 Kronos 微调 Epoch 1/4] Val Horizon Loss=3.05820 (Best=3.18301)
+19:20:20 [INFO] [全行业50股 Kronos 微调 Epoch 1/4] Val Horizon Loss=3.05820 (Best=3.18301)
+19:20:58 [INFO] [全行业50股 Kronos 微调 Epoch 2/4] Val Horizon Loss=2.65629 (Best=3.05820)
+19:20:58 [INFO] [全行业50股 Kronos 微调 Epoch 2/4] Val Horizon Loss=2.65629 (Best=3.05820)
+19:21:37 [INFO] [全行业50股 Kronos 微调 Epoch 3/4] Val Horizon Loss=2.51512 (Best=2.65629)
+19:21:37 [INFO] [全行业50股 Kronos 微调 Epoch 3/4] Val Horizon Loss=2.51512 (Best=2.65629)
+19:22:14 [INFO] [全行业50股 Kronos 微调 Epoch 4/4] Val Horizon Loss=2.48099 (Best=2.51512)
+19:22:14 [INFO] [全行业50股 Kronos 微调 Epoch 4/4] Val Horizon Loss=2.48099 (Best=2.51512)
+Loading weights from local directory
+19:25:22 [INFO] 全市场 50 股盲测调仓面板就绪: 33 个调仓周 x 50 股 = 1,650 个跨行业截面决策点
+19:25:22 [INFO] 全市场 50 股盲测调仓面板就绪: 33 个调仓周 x 50 股 = 1,650 个跨行业截面决策点
+19:25:25 [INFO] [模型实测连通] gemini-3.5-flash-lite -> OK
+19:25:25 [INFO] [模型实测连通] gemini-3.5-flash-lite -> OK
+19:25:26 [INFO] [模型实测连通] gemini-3.5-flash -> OK
+19:25:26 [INFO] 最终选定分级模型 | 轻量快速通道: gemini-3.5-flash-lite | 深度多空辩论通道: gemini-3.5-flash
+19:25:26 [INFO] [模型实测连通] gemini-3.5-flash -> OK
+19:25:26 [INFO] 最终选定分级模型 | 轻量快速通道: gemini-3.5-flash-lite | 深度多空辩论通道: gemini-3.5-flash
+19:25:27 [INFO] [50股全市场辩论加速] 轻量通道: gemini-3.5-flash-lite | 深度三步辩论通道: gemini-3.5-flash
+19:25:27 [INFO] [50股全市场辩论加速] 轻量通道: gemini-3.5-flash-lite | 深度三步辩论通道: gemini-3.5-flash
+19:25:27 [INFO] 运行 10 大行业 50 股完整融合系统 (M2_Ours_MS50)...
+19:25:27 [INFO] 运行 10 大行业 50 股完整融合系统 (M2_Ours_MS50)...
+19:57:45 [INFO] 运行 10 大行业 50 股原版 TradingAgents 基线 (B3_TA_MS50)...
+19:57:45 [INFO] 运行 10 大行业 50 股原版 TradingAgents 基线 (B3_TA_MS50)...
+20:00:12 [INFO] 阶段 4B 全市场 50 股扩展实验完成！融合系统累计收益=+6.43%, Sharpe=0.94, 最大回撤=-4.30%, API 节省=26.8%
+20:00:12 [INFO] 阶段 4B 全市场 50 股扩展实验完成！融合系统累计收益=+6.43%, Sharpe=0.94, 最大回撤=-4.30%, API 节省=26.8%
+20:00:13 [INFO] 执行命令: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage5_generate_pptx_and_deliverables.py
+20:00:29 [INFO] [模型实测连通] gemini-3.5-flash-lite -> OK
+20:00:29 [INFO] [模型实测连通] gemini-3.5-flash-lite -> OK
+20:00:30 [INFO] [模型实测连通] gemini-3.5-flash -> OK
+20:00:30 [INFO] [模型实测连通] gemini-3.5-flash -> OK
+: gemini-3.5-flash-lite | 深度多空辩论通道: gemini-3.5-flash
+20:00:30 [INFO] 最终选定分级模型 | 轻量快速通道: gemini-3.5-flash-lite | 深度多空辩论通道: gemini-3.5-flash
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage5_generate_pptx_and_deliverables.py", line 962, in <module>
+    run_stage5()
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage5_generate_pptx_and_deliverables.py", line 946, in run_stage5
+    paper_pdf, paper_md = build_and_compile_neurips_paper(bundle, OUTPUT_DIR, logger=logger)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\neurips_latex_report.py", line 138, in build_and_compile_neurips_paper
+    f"{r['样本外RankIC']:+.4f} & {r['方向准确率']*100:.1f}\\% & "
+                                  ~^^^^^^^^^^^^^^
+KeyError: '方向准确率'
+20:00:35 [ERROR] 流水线运行遇到异常: 子进程退出码非零 (1): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage5_generate_pptx_and_deliverables.py
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 268, in main
+    run_streamed([str(VENV_PYTHON), str(PROJECT_ROOT / "src" / "stage5_generate_pptx_and_deliverables.py")], logger)
+  File "C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\run_all.py", line 58, in run_streamed
+    raise RuntimeError(f"子进程退出码非零 ({ret}): {' '.join(str(x) for x in cmd)}")
+RuntimeError: 子进程退出码非零 (1): C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\.venv\Scripts\python.exe C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\src\stage5_generate_pptx_and_deliverables.py
+20:06:22 [WARNING] Tectonic paper compile warning (1): false
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(nameref.sty (refcount.sty) (gettitlestring.sty))
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+(mt-ptm.cfg) (mt-cmr.cfg) (umsa.fd) (mt-msa.cfg) (umsb.fd) (mt-msb.cfg)
+! Undefined control sequence.
+\@noticestring -> \@trackname 
+                              
+l.28 
+     
+No pages of output.
+Transcript written on main.log.
+===============================================================================
+error: the XeTeX engine had an unrecoverable error
+caused by: halted on potentially-recoverable error as specified
+
+20:08:45 [INFO] Compiled NeurIPS 2026 Beamer PDF slides: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+20:08:45 [INFO] All NeurIPS deliverables compiled! PPTX: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Slides.pptx | Paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf | Beamer PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+20:10:16 [INFO] Compiled camera-ready NeurIPS paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf
+20:17:52 [INFO] Compiled camera-ready NeurIPS paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf
+20:17:54 [INFO] Compiled NeurIPS 2026 Beamer PDF slides: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+20:17:54 [INFO] All NeurIPS deliverables compiled! PPTX: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Slides.pptx | Paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf | Beamer PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+09:26:40 [INFO] Compiled camera-ready NeurIPS paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf
+09:26:42 [INFO] Compiled NeurIPS 2026 Beamer PDF slides: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+09:26:42 [INFO] All NeurIPS deliverables compiled! PPTX: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Slides.pptx | Paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf | Beamer PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+10:46:41 [INFO] NeurIPS26_Talk_Slides.pptx is currently open in an editor; saved revised deck to NeurIPS26_Talk_Slides_v2.pptx
+10:46:42 [INFO] Compiled camera-ready NeurIPS paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf
+10:46:47 [INFO] Compiled NeurIPS 2026 Beamer PDF slides: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+10:46:47 [INFO] All NeurIPS deliverables compiled! PPTX: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Slides_v2.pptx (v2: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Slides_v2.pptx) | Paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf | Beamer PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+10:49:55 [INFO] NeurIPS26_Talk_Slides.pptx is currently open in an editor; saved revised deck to NeurIPS26_Talk_Slides_v2.pptx
+10:49:55 [INFO] Compiled camera-ready NeurIPS paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf
+10:49:57 [INFO] Compiled NeurIPS 2026 Beamer PDF slides: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+10:49:57 [INFO] All NeurIPS deliverables compiled! PPTX: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Slides_v2.pptx (v2: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Slides_v2.pptx) | Paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf | Beamer PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+15:38:21 [INFO] Compiled camera-ready NeurIPS paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf
+15:38:23 [INFO] Compiled NeurIPS 2026 Beamer PDF slides: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+15:38:23 [INFO] All NeurIPS deliverables compiled! PPTX: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Slides.pptx (v2: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Slides_v2.pptx) | Paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf | Beamer PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+16:30:19 [INFO] Compiled camera-ready NeurIPS paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf
+16:30:21 [INFO] Compiled NeurIPS 2026 Beamer PDF slides: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf
+16:30:21 [INFO] All NeurIPS deliverables compiled! PPTX: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Slides.pptx (v2: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Slides_v2.pptx) | Paper PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS_Paper_Report.pdf | Beamer PDF: C:\Users\Administrator\.gemini\antigravity\scratch\FinTech_Final_Project\outputs\NeurIPS26_Talk_Beamer.pdf

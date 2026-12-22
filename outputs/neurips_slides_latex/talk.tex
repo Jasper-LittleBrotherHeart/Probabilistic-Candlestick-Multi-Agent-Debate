@@ -1,0 +1,154 @@
+\documentclass[aspectratio=169,13pt]{beamer}
+\usetheme{neurips26}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\title[Group 23 · FinTech \& AI]{Probabilistic Candlestick Forecasting with Multi-Agent Debate for Stock Selection}
+\author{Yujun Song, Songyi Deng, Yunfan Zhang, Haoyu Wu, Yu Zhang}
+\institute{Group 23 $\cdot$ Course Final Project: FinTech \& Artificial Intelligence}
+\paperurl{https://portable-pollution-presenting-integrating.trycloudflare.com}
+\paperid{Group-23}
+\session{Built on Kronos (AAAI '26), TradingAgents \& DeepFund (NeurIPS '25) \quad Blind Test: Apr--Nov 2026}
+\contact{reproducible-code-and-sqlite-audit}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Motivation \& problem}
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig_prob_motivation.pdf}
+  \vskip0.4em
+  \takeaway{Research Question: Can probabilistic candlestick distributions guide selective LLM debate without future leakage?}
+\end{frame}
+
+\begin{frame}{Related work I: Kronos candlestick model}
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig_rw1_kronos.pdf}
+  \vskip0.3em
+  \begin{itemize}
+    \item \textbf{Kronos (Shi et al., AAAI '26)}: pretrained over 12B candlesticks via hierarchical BSQ tokens.
+    \item \textbf{Our adaptation}: history-only causal fine-tuning + 32-path Monte Carlo rollouts for variance \& 5\% CVaR.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Related work II: TradingAgents \& DeepFund}
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig_rw2_agents_deepfund.pdf}
+  \vskip0.3em
+  \begin{itemize}
+    \item \textbf{TradingAgents (Xiao et al., '25)}: structured role debate, but uncalibrated and runs $3\times$ LLM calls uniformly.
+    \item \textbf{DeepFund (NeurIPS '25 D\&B)}: enforces filing-date point-in-time joins, entity anonymization, and blind tests.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Proposed framework}
+  \centering
+  \includegraphics[width=0.96\linewidth]{figures/fig00_method_architecture.pdf}
+\end{frame}
+
+\begin{frame}{Point-in-time SEC filings \& risk-penalized sizing}
+  \begin{columns}[c]
+    \begin{column}{.58\textwidth}
+      \includegraphics[width=\linewidth]{figures/fig01_pit_fundamentals.pdf}
+    \end{column}
+    \begin{column}{.39\textwidth}
+      \small
+      \[
+        w_i \propto \frac{c_i \cdot \max(0,\; 0.6\hat{\mu}_i + 0.4\tilde{r}_i)}{\hat{\sigma}_i^2 + \lambda\max(0,\; |\mathrm{CVaR}_{5\%,i}| - \tau)^2}
+      \]
+      \takeaway{0 entity leaks across 5,940 blind filings.}
+      \vskip0.4em
+      \footnotesize Standalone Q4 restored from 10-K; $T+1$ open fills net of 15 bps.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Probabilistic candlestick forecasting (Kronos-FT)}
+  \begin{columns}[c]
+    \begin{column}{.60\textwidth}
+      \includegraphics[width=\linewidth]{figures/fig02_kronos_loss_and_mc_fan.pdf}
+    \end{column}
+    \begin{column}{.37\textwidth}
+      \takeaway{5-day val CE drops 3.03 $\to$ 2.48; Sharpe rises $-0.05 \to 1.07$.}
+      \vskip0.6em
+      \small 32-path risk penalty trims standalone Max DD from $-31.0\%$ to $-25.4\%$.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Model scaling \& win-rate calibration}
+  \begin{columns}[c]
+    \begin{column}{.62\textwidth}
+      \includegraphics[width=\linewidth]{figures/fig04_scaling_and_calibration.pdf}
+    \end{column}
+    \begin{column}{.35\textwidth}
+      \takeaway{102.3M-FT reaches $+0.053$ RankIC, yet raw win rates remain overconfident ($\mathrm{ECE}=0.30$).}
+      \vskip0.6em
+      \small Overconfident raw $P(r>0)$ motivates fundamental Bear critique.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Main result: Tech-20 out-of-sample portfolio}
+  \begin{columns}[c]
+    \begin{column}{.60\textwidth}
+      \includegraphics[width=\linewidth]{figures/fig05_ablation_nav_and_drawdown.pdf}
+    \end{column}
+    \begin{column}{.37\textwidth}
+      \takeaway{Max DD cut to -17.6\% (vs.\ -33.9\% TradingAgents); 57.6\% weekly win rate.}
+      \vskip0.6em
+      \small Lowest volatility and shallowest drawdown across all 6 strategies.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Entity memorization bias, API cost \& debate trace}
+  \begin{columns}[c]
+    \begin{column}{.60\textwidth}
+      \includegraphics[width=\linewidth]{figures/fig06_memory_bias_and_api_savings.pdf}
+    \end{column}
+    \begin{column}{.37\textwidth}
+      \takeaway{7/8 icons show ticker inflation; conflict gating saves 29.7\% LLM calls.}
+      \vskip0.5em
+      \footnotesize \textbf{Trace T15 (2026-10-27)}: Bear cited $-68.4\%$ margin \& $-45.7\%$ CVaR $\to$ Judge ruled \texttt{AVOID}, dodging $-38.3\%$ 5d drop.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Full-market generalization: S\&P 10-sector 50 stocks}
+  \begin{columns}[c]
+    \begin{column}{.62\textwidth}
+      \includegraphics[width=\linewidth]{figures/fig07_multisector50_expansion.pdf}
+    \end{column}
+    \begin{column}{.35\textwidth}
+      \takeaway{+6.4\% return (\#1 of 5), Calmar 2.32 \& Max DD -4.3\% ($p=0.041$).}
+      \vskip0.6em
+      \small Positive attribution across 6/10 GICS sectors under $\le 15\%$ stock and $\le 30\%$ sector caps.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Team contributions (Group 23)}
+  \centering
+  \footnotesize
+  \begin{tabular}{lll}
+    \toprule
+    Member & Primary Module & Technical Scope \& Deliverables \\
+    \midrule
+    \textbf{Yujun Song} & System Architecture \& Debate Fusion & Framework design, conflict-gated router, CVaR sizing (\texttt{stage4}) \\
+    \textbf{Songyi Deng} & Causal Kronos Fine-Tuning \& MC-32 & Causal norm/mask fixes, BSQ + predictor FT, 32-path rollouts (\texttt{stage2}) \\
+    \textbf{Yunfan Zhang} & Point-in-Time SEC \& Entity Masking & EDGAR 10-K/10-Q/8-K joins, Q4 restoration, regex scrubbing (\texttt{stage1}) \\
+    \textbf{Haoyu Wu} & Scaling, Calibration \& Bias Audit & 4.1M--102.3M RankIC, 32-path ECE curve, ticker bias audit (\texttt{stage3}) \\
+    \textbf{Yu Zhang} & 10-Sector Expansion \& Packaging & S\&P 50-stock GICS caps, HAC/bootstrap tests, report \& slides (\texttt{stage4b}) \\
+    \bottomrule
+  \end{tabular}
+  \vskip0.8em
+  \takeaway{Course: FinTech \& Artificial Intelligence $\cdot$ Group 23 --- Full code, weights \& SQLite logs reproducible offline.}
+\end{frame}
+
+\closingslide{Combine probabilistic price forecasts with selective multi-agent debate---tested blind, point-in-time, at $T+1$ open.}
+
+\end{document}
